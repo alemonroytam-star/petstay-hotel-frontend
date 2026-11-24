@@ -1,0 +1,161 @@
+
+/* PetStay Hotel - Diseño principal */
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Menú lateral */
+.sidebar {
+  background: linear-gradient(160deg, #163d35, #0b2924);
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Identidad de marca */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 45px;
+}
+
+.brand-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  background: #68b9a3;
+  color: #163d35;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px #00000025;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a8d5c8;
+}
+
+.menu-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #a8d5c8;
+  margin-bottom: 18px;
+}
+
+/* Navegación */
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  color: #d5e7e0;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  background: #ffffff12;
+  transform: translateX(4px);
+}
+
+.nav-link.active {
+  background: #68b9a3;
+  color: #163d35;
+  font-weight: 600;
+  box-shadow: 0 6px 20px #00000020;
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* Mensaje inferior */
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff15;
+  border-radius: 20px;
+  color: #a8d5c8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Contenido principal */
+.main-content {
+  min-width: 0;
+  padding: 36px;
+  background: radial-gradient(
+    ellipse at top right,
+    #dcefe5,
+    #f4f7f5 65%
+  );
+}
+
+/* Adaptación a dispositivos móviles */
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: relative;
+    height: auto;
+    padding: 20px;
+  }
+
+  .brand {
+    margin-bottom: 20px;
+  }
+
+  .navigation {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .nav-link {
+    flex-shrink: 0;
+  }
+
+  .sidebar-footer,
+  .menu-label {
+    display: none;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link {
+    transition: none;
+  }
+
+  .nav-link:hover {
+    transform: none;
+  }
+}

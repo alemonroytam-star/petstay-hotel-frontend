@@ -1,0 +1,48 @@
+
+/* PetStay Hotel - Estilos generales */
+
+:root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+
+  --primary: #163D35;
+  --secondary: #68B9A3;
+  --accent: #E88C76;
+  --background: #F4F7F5;
+  --white: #FFFFFF;
+  --text: #263832;
+  --muted: #71827B;
+  --border: #DFE7E2;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
