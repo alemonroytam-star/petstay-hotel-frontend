@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import MainLayout from './layouts/MainLayout';
@@ -20,7 +19,9 @@ function App() {
         <Route path="/" element={<MainLayout />}>
           <Route index element={<Inicio />} />
           <Route path="usuarios" element={<Usuarios />} />
-          <Route path="mascotas" element={<Mascotas />} />
+          {/* El "/*" permite que Mascotas tenga sus propias subpáginas:
+              /mascotas/nueva, /mascotas/m1, /mascotas/m1/editar */}
+          <Route path="mascotas/*" element={<Mascotas />} />
           <Route path="habitaciones" element={<Habitaciones />} />
           <Route path="reservas" element={<Reservas />} />
           <Route path="servicios" element={<Servicios />} />
