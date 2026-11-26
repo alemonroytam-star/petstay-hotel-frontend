@@ -1,4 +1,4 @@
-
+import logoPetstay from '../assets/logo-petstay.png';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
   PawPrint,
@@ -30,8 +30,12 @@ function MainLayout() {
 
         <div className="brand">
           <div className="brand-icon">
-            <PawPrint size={28} />
-          </div>
+  <img
+    src={logoPetstay}
+    alt="Logo PetStay Hotel"
+    className="brand-logo"
+  />
+</div>
           <div>
             <h2>PetStay</h2>
             <span>HOTEL & RESORT</span>

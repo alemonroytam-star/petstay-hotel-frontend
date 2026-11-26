@@ -1,6 +1,13 @@
 ﻿
 import { motion } from 'motion/react';
-import { PawPrint, BedDouble, CalendarDays, Sparkles, ArrowRight } from 'lucide-react';
+import {
+  PawPrint,
+  BedDouble,
+  CalendarDays,
+  Sparkles,
+  ArrowRight
+} from 'lucide-react';
+
 import { Link } from 'react-router-dom';
 import '../styles/Inicio.css';
 import HotelScene from '../three/HotelScene';
@@ -36,8 +43,9 @@ export default function Inicio() {
   return (
     <section className="petstay-inicio">
 
+      {/* Bienvenida */}
       <motion.div
-        className="inicio-hero"
+        className="inicio-hero hero-ampliado"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
@@ -47,7 +55,9 @@ export default function Inicio() {
             PETSTAY HOTEL & RESORT
           </span>
 
-          <h1>Un mundo de bienestar para cada mascota.</h1>
+          <h1>
+            Un mundo de bienestar para cada mascota.
+          </h1>
 
           <p>
             Descubre una nueva experiencia de alojamiento,
@@ -60,36 +70,67 @@ export default function Inicio() {
             <ArrowRight size={20} />
           </Link>
         </div>
-
-        <div className="hero-escena">
-  <HotelScene />
-</div>
       </motion.div>
 
+      {/* Experiencia interactiva del hotel */}
+      <motion.section
+        className="hotel-explorador"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+      >
+        <div className="hotel-encabezado">
+          <span className="hotel-etiqueta">
+            EXPERIENCIA INTERACTIVA 3D
+          </span>
+
+          <h2>Explora nuestro hotel</h2>
+
+          <p>
+            Descubre cada espacio diseñado para el
+            descanso, cuidado y diversión de las mascotas.
+          </p>
+        </div>
+
+        <div className="hotel-visor">
+          <HotelScene />
+        </div>
+
+        <div className="hotel-instrucciones">
+          <span>🖱️ Arrastra para girar</span>
+          <span>🔍 Desplaza para acercarte</span>
+          <span>🐾 Selecciona un área</span>
+        </div>
+      </motion.section>
+
+      {/* Accesos a los módulos */}
       <div className="inicio-seccion">
         <h2>Explora PetStay</h2>
         <p>Todo lo que necesitas, en un solo lugar.</p>
       </div>
 
       <div className="inicio-tarjetas">
-        {accesos.map(({ titulo, descripcion, icono: Icono, ruta }, index) => (
-          <motion.div
-            key={titulo}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.12 }}
-            whileHover={{ y: -6 }}
-          >
-            <Link to={ruta} className="inicio-tarjeta">
-              <div className="tarjeta-icono">
-                <Icono size={28} />
-              </div>
-              <h3>{titulo}</h3>
-              <p>{descripcion}</p>
-              <ArrowRight size={18} />
-            </Link>
-          </motion.div>
-        ))}
+        {accesos.map(
+          ({ titulo, descripcion, icono: Icono, ruta }, index) => (
+            <motion.div
+              key={titulo}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.12 }}
+              whileHover={{ y: -6 }}
+            >
+              <Link to={ruta} className="inicio-tarjeta">
+                <div className="tarjeta-icono">
+                  <Icono size={28} />
+                </div>
+
+                <h3>{titulo}</h3>
+                <p>{descripcion}</p>
+                <ArrowRight size={18} />
+              </Link>
+            </motion.div>
+          )
+        )}
       </div>
 
     </section>
