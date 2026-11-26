@@ -1,0 +1,460 @@
+/* PetStay Hotel - Estilos del módulo Mascotas.
+   Las clases empiezan por "mc-" para no chocar con los demás módulos.
+   Usa los colores definidos en src/index.css (--primary, --accent, etc.). */
+
+.mc-page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* ---------- Encabezado de página ---------- */
+.mc-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.mc-cabecera h1 {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.mc-cabecera p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.mc-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b5e4b;
+}
+
+/* ---------- Tarjetas ---------- */
+.mc-tarjeta {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #163d3510;
+}
+
+.mc-bloque {
+  padding: 24px;
+}
+
+.mc-bloque h2 {
+  margin: 0 0 18px;
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+/* ---------- Botones ---------- */
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.mc-btn--primario {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.mc-btn--primario:hover {
+  background: #de7a62;
+}
+
+.mc-btn--borde {
+  background: var(--white);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.mc-btn--suave {
+  background: #e3f3ec;
+  color: #1b5e4b;
+}
+
+/* ---------- Etiquetas de estado ---------- */
+.mc-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mc-badge--verde { background: #e3f3ec; color: #1b5e4b; }
+.mc-badge--amarillo { background: #fbefc8; color: #6f5200; }
+.mc-badge--rojo { background: #fce9e5; color: #9b2c1b; }
+.mc-badge--azul { background: #e1ecf8; color: #1f4f82; }
+.mc-badge--gris { background: #e8eeeb; color: #4d5f57; }
+
+/* ---------- Pantalla 1: lista ---------- */
+.mc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.mc-foto {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover; /* sirve también si se cambia el div por una <img> */
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(135deg, #dcefe5, #a8d5c8);
+  color: var(--primary);
+}
+
+.mc-mascota-cuerpo {
+  padding: 18px;
+}
+
+.mc-mascota-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.mc-mascota-titulo h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.mc-dato {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mc-dato strong {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.mc-dato--linea {
+  flex-direction: row; /* "Raza: Golden Retriever" en una sola línea */
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.mc-mascota-acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ---------- Pantalla 2: perfil ---------- */
+.mc-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.mc-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dcefe5, #a8d5c8);
+  color: var(--primary);
+}
+
+.mc-encabezado-info {
+  flex: 1;
+}
+
+.mc-encabezado-fila {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mc-encabezado h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+.mc-raza {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.mc-estadisticas {
+  display: flex;
+  gap: 32px;
+}
+
+.mc-estadisticas p {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mc-estadisticas strong {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.mc-fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.mc-fila--ancha {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.mc-rojo {
+  color: #9b2c1b !important;
+}
+
+.mc-lista {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-obs,
+.mc-servicio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f1f5f3;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mc-obs--alerta {
+  background: #fce9e5;
+  color: #9b2c1b;
+}
+
+.mc-servicio {
+  justify-content: space-between;
+}
+
+.mc-tabla-contenedor {
+  overflow-x: auto;
+}
+
+.mc-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.mc-tabla th {
+  padding: 10px 12px;
+  background: #f1f5f3;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mc-tabla td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+/* ---------- Pantallas 3 y 4: formulario ---------- */
+.mc-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.mc-columna {
+  display: grid;
+  gap: 24px;
+}
+
+.mc-campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.mc-fila-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.mc-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.mc-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 14px;
+}
+
+textarea.mc-input {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.mc-input:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px #68b9a340;
+}
+
+/* Campo de archivo oculto (se activa al hacer clic en la zona de foto) */
+.mc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.mc-zona-foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 190px;
+  padding: 20px;
+  border: 2px dashed var(--secondary);
+  border-radius: 14px;
+  background: #f7fbf9;
+  color: var(--primary);
+  text-align: center;
+  cursor: pointer;
+}
+
+.mc-zona-foto small {
+  color: var(--muted);
+}
+
+/* Interruptor "Vacunas al día" */
+.mc-interruptor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.mc-interruptor .mc-label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.mc-interruptor small {
+  color: var(--muted);
+}
+
+.mc-switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  border-radius: 999px;
+  background: #c3d0ca;
+  cursor: pointer;
+}
+
+.mc-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--white);
+  transition: transform 0.2s ease;
+}
+
+.mc-switch:checked {
+  background: #2f8f77;
+}
+
+.mc-switch:checked::after {
+  transform: translateX(20px);
+}
+
+.mc-acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 900px) {
+  .mc-fila,
+  .mc-fila--ancha,
+  .mc-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .mc-encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mc-fila-campos {
+    grid-template-columns: 1fr;
+  }
+}
