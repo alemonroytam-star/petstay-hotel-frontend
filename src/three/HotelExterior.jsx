@@ -2202,6 +2202,937 @@ function FelinoPremium(props) {
     </Instalacion>
   );
 }
+function SpaPremium(props) {
+  return (
+    <Instalacion {...props}
+      nombre="Spa y peluquería" altura={5.8}>
+
+      {/* Plataforma */}
+      <Caja size={[12, 0.2, 10]}
+        position={[0, 0.1, 0]} color="#ddd7c7" />
+
+      {/* Edificio principal */}
+      <Caja size={[9.8, 3.5, 5.5]}
+        position={[0, 1.95, -1.6]} color="#e1ebe5" />
+
+      <Caja size={[10.5, 0.3, 6.1]}
+        position={[0, 3.85, -1.6]} color="#438e7c" />
+
+      {/* Segundo nivel */}
+      <Caja size={[5.5, 1.4, 3.4]}
+        position={[0, 4.6, -2]} color="#f5f2e9" />
+
+      <Caja size={[6, 0.22, 3.9]}
+        position={[0, 5.4, -2]} color="#24594d" />
+
+      {[-3.3, 0, 3.3].map(x => (
+        <Ventanal key={x}
+          position={[x, 1.95, 1.2]}
+          ancho={2.8} alto={2.6} />
+      ))}
+
+      {/* Marquesina */}
+      <Caja size={[5.2, 0.2, 1.8]}
+        position={[0, 3.1, 1.9]} color="#ad895d" />
+
+      {[-2.4, 2.4].map(x => (
+        <Caja key={x}
+          size={[0.18, 2.9, 0.18]}
+          position={[x, 1.65, 2.65]}
+          color="#9d7d56" />
+      ))}
+
+      {/* Jardin zen */}
+      <Caja size={[10.8, 0.12, 2.4]}
+        position={[0, 0.26, 3.6]} color="#d9cfb7" />
+
+      {[-4, 4].map(x => (
+        <group key={x}>
+          <Caja size={[2.4, 0.25, 1.8]}
+            position={[x, 0.4, 3.6]} color="#e8e2d5" />
+
+          <Forma position={[x, 0.7, 3.6]}
+            scale={[0.65, 0.32, 0.45]}
+            color="#8b9691" />
+
+          <Forma position={[x + 0.35, 0.95, 3.6]}
+            scale={[0.32, 0.2, 0.28]}
+            color="#a9b1ab" />
+
+          <PalmeraPremium position={[x, 0.5, 3]} />
+        </group>
+      ))}
+
+      {/* Estanque ornamental */}
+      <AguaPremium position={[0, 0.25, 3.8]}
+        ancho={2.7} fondo={1.5} />
+
+      <Html position={[0, 3.55, 1.25]}
+        transform distanceFactor={5}
+        style={{ pointerEvents: "none" }}>
+        <div style={{
+          background: "#24594d",
+          color: "white",
+          padding: "6px 15px",
+          fontWeight: 800,
+          fontSize: 18,
+          whiteSpace: "nowrap"
+        }}>
+          PETSTAY WELLNESS & SPA
+        </div>
+      </Html>
+
+    </Instalacion>
+  );
+}
+
+function ClinicaPremium(props) {
+  return (
+    <Instalacion {...props}
+      nombre="Enfermería" altura={5}>
+
+      <Caja size={[12, 0.2, 10]}
+        position={[0, 0.1, 0]} color="#d8ded8" />
+
+      {/* Consultorios */}
+      <Caja size={[10.5, 3.2, 5.8]}
+        position={[0, 1.8, -1]} color="#f6f7f3" />
+
+      <Caja size={[11, 0.25, 6.3]}
+        position={[0, 3.55, -1]} color="#759c96" />
+
+      {/* Torre de acceso */}
+      <Caja size={[3.1, 4.2, 2.1]}
+        position={[0, 2.3, 1.8]} color="#e5eeea" />
+
+      <Caja size={[3.6, 0.2, 2.5]}
+        position={[0, 4.5, 1.8]} color="#24594d" />
+
+      {[-3.5, 3.5].map(x => (
+        <group key={x}>
+          <Ventanal position={[x, 1.9, 1.96]}
+            ancho={2.6} alto={2} />
+
+          <Caja size={[2.9, 0.35, 0.2]}
+            position={[x, 0.65, 2.1]}
+            color="#7aa79c" />
+        </group>
+      ))}
+
+      <Ventanal position={[0, 1.4, 2.9]}
+        ancho={2.2} alto={2.35} />
+
+      {/* Cruz veterinaria */}
+      <Caja size={[0.35, 1.05, 0.12]}
+        position={[0, 3.7, 2.95]} color="#bc514e" />
+
+      <Caja size={[1.05, 0.35, 0.12]}
+        position={[0, 3.7, 2.95]} color="#bc514e" />
+
+      {/* Acceso con rampa */}
+      <Caja size={[2.5, 0.15, 2]}
+        position={[0, 0.22, 3.9]}
+        rotation={[0.08, 0, 0]}
+        color="#c9ceca" />
+
+      {[-1.3, 1.3].map(x => (
+        <group key={x}>
+          <Caja size={[0.07, 0.07, 2]}
+            position={[x, 0.95, 3.9]}
+            color="#738b85" />
+
+          {[3, 4.8].map(z => (
+            <Caja key={z}
+              size={[0.08, 0.85, 0.08]}
+              position={[x, 0.55, z]}
+              color="#738b85" />
+          ))}
+        </group>
+      ))}
+
+      {/* Jardines exteriores */}
+      {[-4.4, 4.4].map(x => (
+        <group key={x}
+          position={[x, 0.2, 3.4]} scale={2}>
+          <Jardinera position={[0, 0, 0]} />
+        </group>
+      ))}
+
+      <Html position={[0, 2.8, 2.96]}
+        transform distanceFactor={4}
+        style={{ pointerEvents: "none" }}>
+        <div style={{
+          color: "#24594d",
+          fontWeight: 800,
+          fontSize: 16,
+          whiteSpace: "nowrap"
+        }}>
+          CENTRO VETERINARIO
+        </div>
+      </Html>
+
+    </Instalacion>
+  );
+}
+
+function CocaMascota({ position, agua = false, escala = 1 }) {
+  return (
+    <group position={position} scale={escala}>
+      <mesh position={[0, 0.16, 0]}>
+        <cylinderGeometry args={[0.43, 0.32, 0.3, 20]} />
+        <meshStandardMaterial color="#a9b5b8"
+          metalness={0.5} roughness={0.3} />
+      </mesh>
+
+      <mesh position={[0, 0.32, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.39, 0.045, 6, 20]} />
+        <meshStandardMaterial color="#e0e5e6" />
+      </mesh>
+
+      <mesh position={[0, 0.29, 0]}>
+        <cylinderGeometry args={[0.35, 0.35, 0.025, 20]} />
+        <meshStandardMaterial color={agua ? "#65c5df" : "#92603c"} />
+      </mesh>
+
+      {!agua && Array.from({ length: 7 }, (_, i) => (
+        <Forma key={i}
+          position={[
+            Math.cos(i * Math.PI * 2 / 7) * 0.21,
+            0.33,
+            Math.sin(i * Math.PI * 2 / 7) * 0.21
+          ]}
+          scale={[0.07, 0.045, 0.07]}
+          color="#b17b48" />
+      ))}
+    </group>
+  );
+}
+
+function MesaTerraza({ position }) {
+  const agua = position[0] === 0;
+  const felino = position[0] > 0;
+
+  return (
+    <group position={position}>
+
+      <Caja size={[2.8, 0.07, 2.5]}
+        position={[0, 0.04, 0]}
+        color={agua ? "#9acbd1" : "#a5bd8d"} />
+
+      {agua ? (
+        <group>
+          <Caja size={[2.4, 0.4, 0.85]}
+            position={[0, 0.25, -0.3]}
+            color="#b4c0c2" />
+
+          <Caja size={[2.15, 0.025, 0.61]}
+            position={[0, 0.46, -0.3]}
+            color="#65c5df" />
+
+          <Caja size={[0.1, 0.85, 0.1]}
+            position={[0, 0.65, -0.65]}
+            color="#a9b5b8" />
+
+          <Caja size={[0.1, 0.1, 0.4]}
+            position={[0, 1.03, -0.48]}
+            color="#a9b5b8" />
+
+          <CocaMascota position={[-0.65, 0.08, 0.85]} agua />
+          <CocaMascota position={[0.65, 0.08, 0.85]} agua />
+        </group>
+      ) : (
+        <group>
+          {[-0.85, 0, 0.85].map(x => (
+            <group key={x}>
+              <CocaMascota
+                position={[x, 0.08, -0.55]}
+                escala={felino ? 0.7 : 0.9} />
+
+              <CocaMascota
+                position={[x, 0.08, 0.55]}
+                escala={felino ? 0.7 : 0.9}
+                agua />
+            </group>
+          ))}
+        </group>
+      )}
+
+      <Html position={[0, 1.45, 0]} center
+        style={{ pointerEvents: "none" }}>
+        <div style={{
+          background: "#24594d",
+          color: "white",
+          padding: "5px 9px",
+          borderRadius: 5,
+          fontSize: 10,
+          whiteSpace: "nowrap"
+        }}>
+          {agua ? "Hidratacion" : felino ? "Comedor felino" : "Comedor canino"}
+        </div>
+      </Html>
+
+    </group>
+  );
+}
+function RestaurantePremium(props) {
+  return (
+    <Instalacion {...props}
+      nombre="Alimentación" altura={4.8}>
+
+      <Caja size={[12, 0.2, 10]}
+        position={[0, 0.1, 0]} color="#dfcdb1" />
+
+      {/* Cocina y comedor */}
+      <Caja size={[10.8, 3, 4.7]}
+        position={[0, 1.7, -2.3]} color="#f0dfc5" />
+
+      <Caja size={[11.4, 0.28, 5.3]}
+        position={[0, 3.35, -2.3]} color="#a76b42" />
+
+      {[-3.6, 0, 3.6].map(x => (
+        <Ventanal key={x}
+          position={[x, 1.75, 0.1]}
+          ancho={2.8} alto={2.3} />
+      ))}
+
+      {/* Terraza de madera */}
+      <Caja size={[11.3, 0.15, 4.5]}
+        position={[0, 0.25, 2.5]} color="#b68e61" />
+
+      {/* Pergola */}
+      {[-5.3, 0, 5.3].map(x => (
+        <group key={x}>
+          {[0.5, 4.5].map(z => (
+            <Caja key={z}
+              size={[0.2, 2.8, 0.2]}
+              position={[x, 1.7, z]}
+              color="#8d6b49" />
+          ))}
+        </group>
+      ))}
+
+      {[0.5, 4.5].map(z => (
+        <Caja key={z}
+          size={[11, 0.22, 0.22]}
+          position={[0, 3.15, z]}
+          color="#96734e" />
+      ))}
+
+      {Array.from({ length: 13 }, (_, i) => (
+        <Caja key={i}
+          size={[0.16, 0.15, 4.3]}
+          position={[-5.2 + i * 0.86, 3.3, 2.5]}
+          color="#c6a477" />
+      ))}
+
+      {/* Mesas exteriores */}
+      {[-3.5, 0, 3.5].map(x => (
+        <MesaTerraza key={x}
+          position={[x, 0.33, 2.6]} />
+      ))}
+
+      {/* Jardineras */}
+      {[-5, 5].map(x => (
+        <group key={x}
+          position={[x, 0.33, 4.5]} scale={1.5}>
+          <Jardinera position={[0, 0, 0]} />
+        </group>
+      ))}
+
+      <Html position={[0, 3.8, 0.4]}
+        transform distanceFactor={5}
+        style={{ pointerEvents: "none" }}>
+        <div style={{
+          background: "#a76b42",
+          color: "white",
+          padding: "6px 16px",
+          fontWeight: 800,
+          fontSize: 18,
+          whiteSpace: "nowrap"
+        }}>
+          PETSTAY NUTRICION
+        </div>
+      </Html>
+
+    </Instalacion>
+  );
+}
+function BancoPremium({ position, rotation = [0, 0, 0] }) {
+  return (
+    <group position={position} rotation={rotation}>
+      <Caja size={[1.9, 0.14, 0.65]}
+        position={[0, 0.55, 0]}
+        color="#ad895d" />
+
+      <Caja size={[1.9, 0.48, 0.12]}
+        position={[0, 0.95, -0.28]}
+        color="#ad895d" />
+
+      {[-0.7, 0.7].map(x => (
+        <Caja key={x}
+          size={[0.14, 0.55, 0.5]}
+          position={[x, 0.275, 0]}
+          color="#40574b" />
+      ))}
+    </group>
+  );
+}
+
+function ParquePremium(props) {
+  return (
+    <Instalacion {...props}
+      nombre="Zona recreativa" altura={4.5}>
+
+      {/* Terreno recreativo */}
+      <Caja size={[12, 0.18, 10]}
+        position={[0, 0.09, 0]}
+        color="#a5c886" />
+
+      {/* Circuito de entrenamiento */}
+      <Caja size={[10.8, 0.06, 5.8]}
+        position={[0, 0.21, -1.4]}
+        color="#c4dca1" />
+
+      {/* Aros de agilidad */}
+      {[-3.7, 0, 3.7].map((x, i) => (
+        <group key={x} position={[x, 0.2, -2.8]}>
+          <mesh position={[0, 1, 0]}>
+            <torusGeometry args={[0.78, 0.1, 8, 24]} />
+            <meshStandardMaterial color={
+              ["#ef8525", "#438e7c", "#e1b74e"][i]
+            } />
+          </mesh>
+
+          <Caja size={[1.8, 0.12, 0.5]}
+            position={[0, 0.06, 0]}
+            color="#b7aa8c" />
+        </group>
+      ))}
+
+      {/* Rampa doble */}
+      {[-1, 1].map(lado => (
+        <Caja key={lado}
+          size={[1.5, 0.15, 2.4]}
+          position={[-3.5, 0.85, lado * 0.95]}
+          rotation={[lado * 0.55, 0, 0]}
+          color="#438e7c" />
+      ))}
+
+      {/* Tunel de aventuras */}
+      <group position={[0, 0.95, 0]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.72, 0.72, 2.5, 20, 1, true]} />
+          <meshStandardMaterial color="#ef8525" side={2} />
+        </mesh>
+
+        {[-1.2, -0.6, 0, 0.6, 1.2].map(z => (
+          <mesh key={z} position={[0, 0, z]}>
+            <torusGeometry args={[0.73, 0.065, 6, 20]} />
+            <meshStandardMaterial color="#d5a64c" />
+          </mesh>
+        ))}
+      </group>
+
+      {/* Circuito de postes */}
+      {Array.from({ length: 6 }, (_, i) => (
+        <mesh key={i}
+          position={[3.4 + (i % 2 ? 0.4 : -0.4), 0.85, -1.2 + i * 0.65]}>
+          <cylinderGeometry args={[0.08, 0.12, 1.3, 8]} />
+          <meshStandardMaterial color={
+            i % 2 ? "#ef8525" : "#f6eee0"
+          } />
+        </mesh>
+      ))}
+
+      {/* Zona de descanso */}
+      <Caja size={[10.8, 0.12, 2.5]}
+        position={[0, 0.24, 3.5]}
+        color="#d9c7a9" />
+
+      <BancoPremium position={[-3.5, 0.3, 3.8]} />
+      <BancoPremium position={[3.5, 0.3, 3.8]} />
+
+      {/* Pergola central */}
+      {[-1.6, 1.6].map(x => (
+        <group key={x}>
+          {[2.5, 4.5].map(z => (
+            <Caja key={z}
+              size={[0.15, 2.5, 0.15]}
+              position={[x, 1.55, z]}
+              color="#97734e" />
+          ))}
+        </group>
+      ))}
+
+      <Caja size={[3.7, 0.2, 2.6]}
+        position={[0, 2.9, 3.5]}
+        color="#24594d" />
+
+      <BancoPremium position={[0, 0.3, 4.1]} />
+
+      {/* Juguetes */}
+      {[-1.7, 1.7].map((x, i) => (
+        <Forma key={x}
+          position={[x, 0.45, 1.9]}
+          scale={[0.23, 0.23, 0.23]}
+          color={i ? "#e3b84c" : "#ef8525"} />
+      ))}
+
+      {/* Mascotas jugando */}
+      <Mascota
+        position={[-4.7, 0.28, -1.4]}
+        color="#c48a4b"
+        escala={1.1}
+        ruta={[
+          [-4.7, -1.4],
+          [-4.7, 1.9],
+          [-2, 1.9],
+          [-4.7, 1.9]
+        ]}
+      />
+
+      <Mascota
+        position={[2, 0.28, 1.9]}
+        color="#e9d9c4"
+        fase={2}
+        ruta={[
+          [2, 1.9],
+          [2, -1.8],
+          [2, 1.9],
+          [4.8, 1.9]
+        ]}
+      />
+
+      {/* Cerramiento lateral */}
+      {[-5.9, 5.9].map(x => (
+        <group key={x}>
+          {[0.5, 1.05].map(y => (
+            <Caja key={y}
+              size={[0.08, 0.08, 9.8]}
+              position={[x, y, 0]}
+              color="#345747" />
+          ))}
+
+          {[-4.8, -2.4, 0, 2.4, 4.8].map(z => (
+            <Caja key={z}
+              size={[0.13, 1.2, 0.13]}
+              position={[x, 0.6, z]}
+              color="#345747" />
+          ))}
+        </group>
+      ))}
+
+      {[-1, 1].map(lado => (
+        <group key={lado}>
+          {[0.5, 1.05].map(y => (
+            <Caja key={y}
+              size={[4.8, 0.08, 0.08]}
+              position={[lado * 3.5, y, 4.9]}
+              color="#345747" />
+          ))}
+        </group>
+      ))}
+
+      {[0.5, 1.05].map(y => (
+        <Caja key={y}
+          size={[11.8, 0.08, 0.08]}
+          position={[0, y, -4.9]}
+          color="#345747" />
+      ))}
+
+      <Html position={[0, 3.3, 3.5]}
+        center style={{ pointerEvents: "none" }}>
+        <div style={{
+          background: "#24594d",
+          color: "white",
+          padding: "6px 12px",
+          borderRadius: 6,
+          fontWeight: 800,
+          fontSize: 12,
+          whiteSpace: "nowrap"
+        }}>
+          PETSTAY ADVENTURE PARK
+        </div>
+      </Html>
+
+    </Instalacion>
+  );
+}
+
+function PlazaPremium() {
+  const chorros = useRef();
+
+  useFrame(({ clock }) => {
+    if (chorros.current) {
+      chorros.current.scale.y =
+        1 + Math.sin(clock.elapsedTime * 2.5) * 0.12;
+    }
+  });
+
+  return (
+    <group>
+
+      {/* Plaza circular */}
+      <mesh position={[0, 0.1, 0]}>
+        <cylinderGeometry args={[5.7, 5.7, 0.2, 48]} />
+        <meshStandardMaterial color="#ded4bf" />
+      </mesh>
+
+      {/* Base de la fuente */}
+      <mesh position={[0, 0.3, 0]}>
+        <cylinderGeometry args={[3.1, 3.2, 0.4, 40]} />
+        <meshStandardMaterial color="#eee6d8" />
+      </mesh>
+
+      <mesh position={[0, 0.53, 0]}>
+        <cylinderGeometry args={[2.8, 2.8, 0.04, 40]} />
+        <meshStandardMaterial
+          color="#49b6cb"
+          roughness={0.2}
+          metalness={0.2} />
+      </mesh>
+
+      {/* Fuente de dos niveles */}
+      <mesh position={[0, 1.05, 0]}>
+        <cylinderGeometry args={[0.35, 0.65, 1, 16]} />
+        <meshStandardMaterial color="#e6d9c2" />
+      </mesh>
+
+      <mesh position={[0, 1.6, 0]}>
+        <cylinderGeometry args={[1.2, 0.8, 0.25, 32]} />
+        <meshStandardMaterial color="#f4ead8" />
+      </mesh>
+
+      <mesh position={[0, 1.75, 0]}>
+        <cylinderGeometry args={[1.03, 1.03, 0.03, 32]} />
+        <meshStandardMaterial color="#65c5df" />
+      </mesh>
+
+      <group ref={chorros} position={[0, 0.55, 0]}>
+        {Array.from({ length: 8 }, (_, i) => {
+          const a = i * Math.PI / 4;
+          return (
+            <mesh key={i}
+              position={[
+                Math.cos(a) * 1.8,
+                0.65,
+                Math.sin(a) * 1.8
+              ]}>
+              <cylinderGeometry args={[0.035, 0.055, 1.3, 6]} />
+              <meshStandardMaterial
+                color="#a8e6f0"
+                transparent opacity={0.8} />
+            </mesh>
+          );
+        })}
+      </group>
+
+      {/* Chorro central */}
+      <mesh position={[0, 2.25, 0]}>
+        <cylinderGeometry args={[0.04, 0.07, 1, 8]} />
+        <meshStandardMaterial color="#b2e9f4" />
+      </mesh>
+
+      {/* Bancas alrededor de la fuente */}
+      {Array.from({ length: 4 }, (_, i) => {
+        const a = Math.PI / 4 + i * Math.PI / 2;
+
+        return (
+          <group key={i}
+            position={[
+              Math.sin(a) * 4.65,
+              0.2,
+              Math.cos(a) * 4.65
+            ]}
+            rotation={[0, a + Math.PI, 0]}>
+
+            <BancoPremium position={[0, 0, 0]} />
+
+            <group position={[1.45, 0, 0]} scale={1.3}>
+              <Jardinera position={[0, 0, 0]} />
+            </group>
+
+          </group>
+        );
+      })}
+
+    </group>
+  );
+}
+function TrabajadorPremium({
+  position,
+  uniforme = "#438e7c",
+  fase = 0,
+  recorrido = 2
+}) {
+  const cuerpo = useRef();
+  const brazoIzq = useRef();
+  const brazoDer = useRef();
+  const piernaIzq = useRef();
+  const piernaDer = useRef();
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime * 0.8 + fase;
+
+    if (cuerpo.current) {
+      cuerpo.current.position.x =
+        Math.sin(t) * recorrido;
+
+      cuerpo.current.rotation.y =
+        Math.cos(t) >= 0 ? Math.PI / 2 : -Math.PI / 2;
+    }
+
+    const paso = Math.sin(t * 8) * 0.35;
+
+    if (brazoIzq.current)
+      brazoIzq.current.rotation.x = paso;
+
+    if (brazoDer.current)
+      brazoDer.current.rotation.x = -paso;
+
+    if (piernaIzq.current)
+      piernaIzq.current.rotation.x = -paso;
+
+    if (piernaDer.current)
+      piernaDer.current.rotation.x = paso;
+  });
+
+  return (
+    <group position={position}>
+      <group ref={cuerpo} scale={1.15}>
+
+        {/* Uniforme */}
+        <Caja size={[0.43, 0.58, 0.28]}
+          position={[0, 1.13, 0]}
+          color={uniforme} />
+
+        {/* Cabeza */}
+        <Forma position={[0, 1.66, 0]}
+          scale={[0.19, 0.23, 0.18]}
+          color="#c99673" />
+
+        {/* Cabello */}
+        <Forma position={[0, 1.79, -0.025]}
+          scale={[0.19, 0.12, 0.18]}
+          color="#45382e" />
+
+        {/* Ojos */}
+        {[-0.065, 0.065].map(x => (
+          <Forma key={x}
+            position={[x, 1.68, 0.165]}
+            scale={[0.018, 0.018, 0.018]}
+            color="#302b27" />
+        ))}
+
+        {/* Identificacion */}
+        <Caja size={[0.12, 0.09, 0.025]}
+          position={[0.12, 1.29, 0.15]}
+          color="#f8f5eb" />
+
+        {/* Brazos */}
+        <group ref={brazoIzq} position={[-0.29, 1.39, 0]}>
+          <Caja size={[0.15, 0.43, 0.16]}
+            position={[0, -0.2, 0]}
+            color={uniforme} />
+          <Forma position={[0, -0.46, 0]}
+            scale={[0.08, 0.1, 0.08]}
+            color="#c99673" />
+        </group>
+
+        <group ref={brazoDer} position={[0.29, 1.39, 0]}>
+          <Caja size={[0.15, 0.43, 0.16]}
+            position={[0, -0.2, 0]}
+            color={uniforme} />
+          <Forma position={[0, -0.46, 0]}
+            scale={[0.08, 0.1, 0.08]}
+            color="#c99673" />
+        </group>
+
+        {/* Piernas */}
+        <group ref={piernaIzq} position={[-0.12, 0.84, 0]}>
+          <Caja size={[0.18, 0.68, 0.2]}
+            position={[0, -0.34, 0]}
+            color="#34434a" />
+          <Caja size={[0.2, 0.13, 0.3]}
+            position={[0, -0.76, 0.05]}
+            color="#26322e" />
+        </group>
+
+        <group ref={piernaDer} position={[0.12, 0.84, 0]}>
+          <Caja size={[0.18, 0.68, 0.2]}
+            position={[0, -0.34, 0]}
+            color="#34434a" />
+          <Caja size={[0.2, 0.13, 0.3]}
+            position={[0, -0.76, 0.05]}
+            color="#26322e" />
+        </group>
+
+      </group>
+    </group>
+  );
+}
+
+function JardinPremium({ position }) {
+  return (
+    <group position={position}>
+      <Caja size={[3.2, 0.2, 1.5]}
+        position={[0, 0.1, 0]}
+        color="#d9c9ab" />
+
+      <Caja size={[2.95, 0.07, 1.25]}
+        position={[0, 0.23, 0]}
+        color="#668d4e" />
+
+      {Array.from({ length: 5 }, (_, i) => (
+        <group key={i}
+          position={[-1.1 + i * 0.55, 0.25, 0]}>
+
+          <Forma position={[0, 0.25, 0]}
+            scale={[0.28, 0.32, 0.4]}
+            color="#427b43" />
+
+          {[-0.16, 0.16].map(z => (
+            <Forma key={z}
+              position={[0, 0.48, z]}
+              scale={[0.1, 0.1, 0.1]}
+              color={
+                ["#ef9d4b", "#f1dfae", "#c77d91"][i % 3]
+              } />
+          ))}
+
+        </group>
+      ))}
+    </group>
+  );
+}
+
+function CerramientoPremium() {
+  return (
+    <group>
+
+      {/* Laterales */}
+      {[-23.5, 23.5].map(x => (
+        <group key={x}>
+          <Caja size={[0.22, 0.45, 42]}
+            position={[x, 0.225, 0]}
+            color="#c7bda7" />
+
+          {[0.65, 1.45].map(y => (
+            <Caja key={y}
+              size={[0.1, 0.1, 42]}
+              position={[x, y, 0]}
+              color="#345747" />
+          ))}
+
+          {Array.from({ length: 22 }, (_, i) => (
+            <Caja key={i}
+              size={[0.13, 1.6, 0.13]}
+              position={[x, 0.8, -20.5 + i * 1.95]}
+              color="#345747" />
+          ))}
+        </group>
+      ))}
+
+      {/* Parte posterior */}
+      <Caja size={[47, 0.45, 0.22]}
+        position={[0, 0.225, -20.8]}
+        color="#c7bda7" />
+
+      {[0.65, 1.45].map(y => (
+        <Caja key={y}
+          size={[47, 0.1, 0.1]}
+          position={[0, y, -20.8]}
+          color="#345747" />
+      ))}
+
+      {Array.from({ length: 25 }, (_, i) => (
+        <Caja key={i}
+          size={[0.13, 1.6, 0.13]}
+          position={[-23.4 + i * 1.95, 0.8, -20.8]}
+          color="#345747" />
+      ))}
+
+      {/* Frente con entrada libre */}
+      {[-1, 1].map(lado => (
+        <group key={lado}>
+          <Caja size={[17, 0.45, 0.22]}
+            position={[lado * 15, 0.225, 20.8]}
+            color="#c7bda7" />
+
+          {[0.65, 1.45].map(y => (
+            <Caja key={y}
+              size={[17, 0.1, 0.1]}
+              position={[lado * 15, y, 20.8]}
+              color="#345747" />
+          ))}
+
+          {Array.from({ length: 10 }, (_, i) => (
+            <Caja key={i}
+              size={[0.13, 1.6, 0.13]}
+              position={[
+                lado * (6.5 + i * 1.85),
+                0.8,
+                20.8
+              ]}
+              color="#345747" />
+          ))}
+        </group>
+      ))}
+
+    </group>
+  );
+}
+
+function VidaResortPremium() {
+  return (
+    <group>
+
+      <CerramientoPremium />
+
+      {/* Jardines distribuidos */}
+      {[-9, 9].map(x => (
+        <group key={x}>
+          <JardinPremium position={[x, 0.08, -4.6]} />
+          <JardinPremium position={[x, 0.08, 4.6]} />
+          <JardinPremium position={[x, 0.08, 18.5]} />
+        </group>
+      ))}
+
+      {/* Personal del hotel */}
+      <TrabajadorPremium
+        position={[0, 0.1, 9]}
+        uniforme="#24594d"
+        recorrido={1.5}
+      />
+
+      <TrabajadorPremium
+        position={[-15, 0.1, -7]}
+        uniforme="#438e7c"
+        fase={2}
+      />
+
+      <TrabajadorPremium
+        position={[15, 0.1, -7]}
+        uniforme="#e5a75e"
+        fase={4}
+      />
+
+      <TrabajadorPremium
+        position={[-15, 0.1, 7]}
+        uniforme="#f1f3ed"
+        fase={1}
+      />
+
+      <TrabajadorPremium
+        position={[15, 0.1, 7]}
+        uniforme="#a76b42"
+        fase={3}
+      />
+
+    </group>
+  );
+}
 function ResortPremium({ seleccionar, area }) {
   const props = { seleccionar, area };
 
@@ -2226,22 +3157,18 @@ function ResortPremium({ seleccionar, area }) {
 
       <FelinoPremium position={[0, 0, -14]} {...props} />
 
-      <EdificioPremium nombre="Spa y peluquería" position={[15, 0, -14]}
-        ancho={10} fondo={8} color="#d4e6dc" acento="#438e7c" {...props} />
+      <SpaPremium position={[15, 0, -14]} {...props} />
 
-      <EdificioPremium nombre="Enfermería" position={[-15, 0, 0]}
-        ancho={10} fondo={7} pisos={1} color="#ffffff" {...props} />
+      <ClinicaPremium position={[-15, 0, 0]} {...props} />
 
-      <EdificioPremium nombre="Alimentación" position={[15, 0, 0]}
-        ancho={10} fondo={7} pisos={1} color="#f2dfbd" acento="#a76b42" {...props} />
+      <RestaurantePremium position={[15, 0, 0]} {...props} />
 
-      <group position={[-15, 0, 15]} scale={[2.8, 2, 2.8]}>
-        <Parque position={[0, 0, 0]} {...props} />
-      </group>
+      <ParquePremium position={[-15, 0, 15]} {...props} />
 
       <PiscinaPremium position={[15, 0, 15]} {...props} />
 
-      <FuentePremium />
+      <PlazaPremium />
+      <VidaResortPremium />
       <EntradaPremium />
       <EstacionamientoPremium />
 
@@ -2555,6 +3482,10 @@ export default function HotelExterior({ entrar }) {
     </div>
   );
 }
+
+
+
+
 
 
 
