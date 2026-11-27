@@ -1,5 +1,5 @@
-
-import { RoundedBox, Html } from '@react-three/drei';
+import { useState } from 'react';
+import { RoundedBox, Text, Billboard } from '@react-three/drei';
 
 function Caja({ size, position, color }) {
   return (
@@ -15,18 +15,109 @@ function Caja({ size, position, color }) {
   );
 }
 
+function EtiquetaHabitacion({
+  habitacion,
+  seleccionar,
+  seleccionada
+}) {
+  const colorEstado = {
+    Disponible: '#55a779',
+    Ocupada: '#ef8525',
+    Mantenimiento: '#87939b'
+  }[habitacion.estado] || '#87939b';
+
+  return (
+    <Billboard
+      position={[0, 2.65, -0.7]}
+      follow
+      onClick={event => {
+        event.stopPropagation();
+        seleccionar(habitacion);
+      }}
+    >
+
+      <mesh renderOrder={10}>
+        <planeGeometry args={[1.85, 1.05]} />
+        <meshBasicMaterial
+          color={seleccionada ? '#ef8525' : colorEstado}
+          depthTest={false}
+          depthWrite={false}
+        />
+      </mesh>
+
+      <mesh
+        position={[0, 0, 0.015]}
+        renderOrder={11}
+      >
+        <planeGeometry args={[1.76, 0.96]} />
+        <meshBasicMaterial
+          color="#ffffff"
+          depthTest={false}
+          depthWrite={false}
+        />
+      </mesh>
+
+      <Text
+        position={[0, 0.28, 0.04]}
+        fontSize={0.23}
+        color="#17483d"
+        anchorX="center"
+        anchorY="middle"
+        renderOrder={12}
+        material-depthTest={false}
+        material-depthWrite={false}
+      >
+        {habitacion.codigo}
+      </Text>
+
+      <Text
+        position={[0, 0, 0.04]}
+        fontSize={0.18}
+        color="#17483d"
+        anchorX="center"
+        anchorY="middle"
+        renderOrder={12}
+        material-depthTest={false}
+        material-depthWrite={false}
+      >
+        {habitacion.tipo}
+      </Text>
+
+      <Text
+        position={[0, -0.28, 0.04]}
+        fontSize={0.17}
+        color={colorEstado}
+        anchorX="center"
+        anchorY="middle"
+        renderOrder={12}
+        material-depthTest={false}
+        material-depthWrite={false}
+      >
+        {habitacion.estado}
+      </Text>
+
+    </Billboard>
+  );
+}
+
 function Plato({ position, color }) {
   return (
     <group position={position}>
+
       <mesh position={[0, 0.06, 0]}>
-        <cylinderGeometry args={[0.19, 0.14, 0.12, 32]} />
+        <cylinderGeometry
+          args={[0.19, 0.14, 0.12, 32]}
+        />
         <meshStandardMaterial color="#a8b6b8" />
       </mesh>
 
       <mesh position={[0, 0.125, 0]}>
-        <cylinderGeometry args={[0.15, 0.15, 0.015, 32]} />
+        <cylinderGeometry
+          args={[0.15, 0.15, 0.015, 32]}
+        />
         <meshStandardMaterial color={color} />
       </mesh>
+
     </group>
   );
 }
@@ -34,6 +125,7 @@ function Plato({ position, color }) {
 function Cama({ position, color }) {
   return (
     <group position={position}>
+
       <Caja
         size={[1.45, 0.2, 1.05]}
         position={[0, 0.1, 0]}
@@ -51,6 +143,7 @@ function Cama({ position, color }) {
         position={[0, 0.42, -0.3]}
         color="#f5eee1"
       />
+
     </group>
   );
 }
@@ -67,26 +160,38 @@ function Pelota({ position, color }) {
 function Perrito({ position, color }) {
   return (
     <group position={position} scale={0.8}>
-      <mesh position={[0, 0.35, 0]} scale={[0.25, 0.25, 0.45]}>
+
+      {/* Cuerpo */}
+      <mesh
+        position={[0, 0.35, 0]}
+        scale={[0.25, 0.25, 0.45]}
+      >
         <sphereGeometry args={[1, 20, 20]} />
         <meshStandardMaterial color={color} />
       </mesh>
 
+      {/* Cabeza */}
       <mesh position={[0, 0.6, 0.4]}>
         <sphereGeometry args={[0.25, 20, 20]} />
         <meshStandardMaterial color={color} />
       </mesh>
 
-      <mesh position={[0, 0.52, 0.62]} scale={[0.16, 0.12, 0.15]}>
+      {/* Hocico */}
+      <mesh
+        position={[0, 0.52, 0.62]}
+        scale={[0.16, 0.12, 0.15]}
+      >
         <sphereGeometry args={[1, 20, 20]} />
         <meshStandardMaterial color="#e8c9a6" />
       </mesh>
 
+      {/* Nariz */}
       <mesh position={[0, 0.56, 0.75]}>
         <sphereGeometry args={[0.06, 16, 16]} />
         <meshStandardMaterial color="#282828" />
       </mesh>
 
+      {/* Orejas */}
       {[-0.23, 0.23].map(x => (
         <mesh
           key={x}
@@ -98,13 +203,18 @@ function Perrito({ position, color }) {
         </mesh>
       ))}
 
+      {/* Ojos */}
       {[-0.1, 0.1].map(x => (
-        <mesh key={x} position={[x, 0.67, 0.61]}>
+        <mesh
+          key={x}
+          position={[x, 0.67, 0.61]}
+        >
           <sphereGeometry args={[0.035, 12, 12]} />
           <meshStandardMaterial color="#222222" />
         </mesh>
       ))}
 
+      {/* Patas */}
       {[-0.16, 0.16].map(x =>
         [-0.25, 0.25].map(z => (
           <Caja
@@ -116,6 +226,7 @@ function Perrito({ position, color }) {
         ))
       )}
 
+      {/* Cola */}
       <mesh
         position={[0, 0.48, -0.47]}
         rotation={[-0.7, 0, 0]}
@@ -123,11 +234,19 @@ function Perrito({ position, color }) {
         <capsuleGeometry args={[0.06, 0.28, 4, 8]} />
         <meshStandardMaterial color={color} />
       </mesh>
+
     </group>
   );
 }
 
-function HabitacionCanina({ position, habitacion, seleccionar }) {
+function HabitacionCanina({
+  position,
+  habitacion,
+  seleccionar,
+  seleccionada
+}) {
+  const [hover, setHover] = useState(false);
+
   const estado = habitacion.estado;
 
   const colorEstado = {
@@ -136,14 +255,40 @@ function HabitacionCanina({ position, habitacion, seleccionar }) {
     Mantenimiento: '#87939b'
   }[estado] || '#87939b';
 
+  const colorCama = {
+    VIP: '#dca95c',
+    Premium: '#80b4a2',
+    'Estándar': '#a8c9bc'
+  }[habitacion.tipo] || '#80b4a2';
+
   return (
-    <group position={position}>
+    <group
+      position={position}
+      onClick={event => {
+        event.stopPropagation();
+
+        if (event.delta <= 5) {
+          seleccionar(habitacion);
+        }
+      }}
+      onPointerOver={event => {
+        event.stopPropagation();
+        setHover(true);
+      }}
+      onPointerOut={() => setHover(false)}
+    >
 
       {/* Piso individual */}
       <Caja
         size={[2.65, 0.12, 3.4]}
         position={[0, 0.06, 0]}
-        color="#e8d4b5"
+        color={
+          seleccionada
+            ? '#b7e1c9'
+            : hover
+              ? '#d6e8d7'
+              : '#e8d4b5'
+        }
       />
 
       {/* Pared posterior */}
@@ -179,18 +324,30 @@ function HabitacionCanina({ position, habitacion, seleccionar }) {
       {/* Cama */}
       <Cama
         position={[0, 0.12, -0.8]}
-        color={habitacion.tipo === 'VIP'
-          ? '#dca95c'
-          : '#80b4a2'}
+        color={colorCama}
       />
 
       {/* Comida y agua */}
-      <Plato position={[-0.85, 0.12, 0.6]} color="#93663e" />
-      <Plato position={[-0.85, 0.12, 1.05]} color="#72cbe2" />
+      <Plato
+        position={[-0.85, 0.12, 0.6]}
+        color="#93663e"
+      />
+
+      <Plato
+        position={[-0.85, 0.12, 1.05]}
+        color="#72cbe2"
+      />
 
       {/* Juguetes */}
-      <Pelota position={[0.75, 0.25, 0.6]} color="#ef8525" />
-      <Pelota position={[0.45, 0.25, 1]} color="#78aa62" />
+      <Pelota
+        position={[0.75, 0.25, 0.6]}
+        color="#ef8525"
+      />
+
+      <Pelota
+        position={[0.45, 0.25, 1]}
+        color="#78aa62"
+      />
 
       {/* Alfombra */}
       <Caja
@@ -206,6 +363,16 @@ function HabitacionCanina({ position, habitacion, seleccionar }) {
         color={colorEstado}
       />
 
+      {/* Indicador de selección */}
+      {(hover || seleccionada) && (
+        <Caja
+          size={[2.5, 0.07, 0.12]}
+          position={[0, 0.26, 1.7]}
+          color="#ef8525"
+        />
+      )}
+
+      {/* Mascota hospedada */}
       {estado === 'Ocupada' && (
         <Perrito
           position={[0.3, 0.12, 0.3]}
@@ -213,28 +380,12 @@ function HabitacionCanina({ position, habitacion, seleccionar }) {
         />
       )}
 
-      <Html position={[0, 2.4, -0.9]} center>
-        <button
-          onClick={() => seleccionar(habitacion)}
-          style={{
-            background: '#ffffff',
-            border: `2px solid ${colorEstado}`,
-            borderRadius: '10px',
-            padding: '8px 12px',
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-            color: '#17483d',
-            fontSize: '11px',
-            boxShadow: '0 4px 12px #00000020'
-          }}
-        >
-          <strong>{habitacion.codigo}</strong>
-          <div>{habitacion.tipo}</div>
-          <div style={{ color: colorEstado }}>
-            {estado}
-          </div>
-        </button>
-      </Html>
+      {/* Etiqueta flotante tridimensional */}
+      <EtiquetaHabitacion
+        habitacion={habitacion}
+        seleccionar={seleccionar}
+        seleccionada={seleccionada}
+      />
 
     </group>
   );
@@ -244,11 +395,20 @@ export default function InteriorCanino({
   habitaciones,
   seleccionar
 }) {
+  const [idSeleccionado, setIdSeleccionado] =
+    useState(null);
+
   const columnas = 3;
+
   const filas = Math.max(
     1,
     Math.ceil(habitaciones.length / columnas)
   );
+
+  function seleccionarHabitacion(habitacion) {
+    setIdSeleccionado(habitacion.id);
+    seleccionar(habitacion);
+  }
 
   return (
     <group>
@@ -260,15 +420,22 @@ export default function InteriorCanino({
         color="#c4d8cb"
       />
 
+      {/* Habitaciones interactivas */}
       {habitaciones.map((habitacion, i) => (
         <HabitacionCanina
           key={habitacion.id}
           habitacion={habitacion}
-          seleccionar={seleccionar}
+          seleccionar={seleccionarHabitacion}
+          seleccionada={
+            idSeleccionado === habitacion.id
+          }
           position={[
             (i % columnas - 1) * 3,
             0,
-            (Math.floor(i / columnas) - (filas - 1) / 2) * 4.8
+            (
+              Math.floor(i / columnas) -
+              (filas - 1) / 2
+            ) * 4.8
           ]}
         />
       ))}
