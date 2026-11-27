@@ -970,6 +970,166 @@ function Mascota({
 }
 
 // Distribución general
+function DecoracionResort() {
+  return (
+    <group>
+      {/* Cerramiento perimetral */}
+      {[-7.85, 7.85].map(x => (
+        <group key={x}>
+          {[0.35, 0.85].map(y => (
+            <Caja
+              key={y}
+              size={[0.09, 0.09, 14.6]}
+              position={[x, y, 0]}
+              color="#355b49"
+            />
+          ))}
+          {Array.from({ length: 15 }, (_, i) => (
+            <Caja
+              key={i}
+              size={[0.13, 1.15, 0.13]}
+              position={[x, 0.575, -7 + i]}
+              color="#345747"
+            />
+          ))}
+        </group>
+      ))}
+
+      {[0.35, 0.85].map(y => (
+        <Caja
+          key={y}
+          size={[15.7, 0.09, 0.09]}
+          position={[0, y, -7.35]}
+          color="#355b49"
+        />
+      ))}
+
+      {Array.from({ length: 17 }, (_, i) => (
+        <Caja
+          key={i}
+          size={[0.13, 1.15, 0.13]}
+          position={[-7.8 + i * 0.975, 0.575, -7.35]}
+          color="#345747"
+        />
+      ))}
+
+      {/* Entrada principal */}
+      <Caja
+        size={[2.6, 0.06, 1.6]}
+        position={[0, 0.04, 6.65]}
+        color="#dfc9a8"
+      />
+
+      {[-1.5, 1.5].map(x => (
+        <group key={x}>
+          <Caja
+            size={[0.42, 2.5, 0.42]}
+            position={[x, 1.25, 7]}
+            color="#f1e6d3"
+          />
+          <Caja
+            size={[0.55, 0.15, 0.55]}
+            position={[x, 2.5, 7]}
+            color="#24594d"
+          />
+        </group>
+      ))}
+
+      <Caja
+        size={[3.5, 0.65, 0.3]}
+        position={[0, 2.75, 7]}
+        color="#24594d"
+      />
+
+      <Html
+        position={[0, 2.75, 7.17]}
+        transform
+        distanceFactor={3}
+        style={{ pointerEvents: 'none' }}
+      >
+        <div style={{
+          color: '#ffffff',
+          fontSize: '20px',
+          fontWeight: 'bold',
+          whiteSpace: 'nowrap',
+          letterSpacing: '2px'
+        }}>
+          PETSTAY RESORT
+        </div>
+      </Html>
+
+      {/* Jardines ornamentales */}
+      {[-2.9, 2.9].map(x => (
+        <group key={x} position={[x, 0, 6.1]}>
+          <Caja
+            size={[1.6, 0.22, 1.05]}
+            position={[0, 0.11, 0]}
+            color="#c3ad8c"
+          />
+          <Caja
+            size={[1.42, 0.08, 0.87]}
+            position={[0, 0.25, 0]}
+            color="#594a35"
+          />
+          {Array.from({ length: 8 }, (_, i) => (
+            <group
+              key={i}
+              position={[
+                -0.55 + (i % 4) * 0.36,
+                0.3,
+                i < 4 ? -0.23 : 0.23
+              ]}
+            >
+              <Forma
+                position={[0, 0.14, 0]}
+                scale={[0.17, 0.2, 0.17]}
+                color="#397c49"
+              />
+              <Forma
+                position={[0, 0.33, 0]}
+                scale={[0.11, 0.09, 0.11]}
+                color={['#f7b955', '#ffffff', '#e98b9b'][i % 3]}
+              />
+            </group>
+          ))}
+        </group>
+      ))}
+
+      {/* Bordes decorativos de los senderos */}
+      {[-2.65, -1.35, 1.35, 2.65].map(z => (
+        <Caja
+          key={z}
+          size={[12.8, 0.07, 0.055]}
+          position={[0, 0.055, z]}
+          color="#bca98b"
+        />
+      ))}
+
+      {/* Iluminacion de los jardines */}
+      {[-6.4, 6.4].map(x => (
+        <group key={x}>
+          {[-5, -1, 3, 6].map(z => (
+            <group key={z} position={[x, 0, z]}>
+              <Caja
+                size={[0.13, 0.55, 0.13]}
+                position={[0, 0.275, 0]}
+                color="#30453c"
+              />
+              <mesh position={[0, 0.59, 0]}>
+                <sphereGeometry args={[0.095, 12, 12]} />
+                <meshStandardMaterial
+                  color="#fff2c6"
+                  emissive="#ffd27c"
+                  emissiveIntensity={0.8}
+                />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      ))}
+    </group>
+  );
+}
 function Resort({ seleccionar, area }) {
   const props = { seleccionar, area };
 
@@ -1126,6 +1286,8 @@ function Resort({ seleccionar, area }) {
           [2.5, -2]
         ]}
       />
+
+      <DecoracionResort />
 
       {/* Vegetación perimetral */}
       {[-7, -3.5, 0, 3.5, 7].map((x, i) => (
@@ -1429,4 +1591,5 @@ export default function HotelExterior({ entrar }) {
     </div>
   );
 }
+
 
