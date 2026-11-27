@@ -3324,7 +3324,7 @@ export default function HotelExterior({ entrar }) {
         <Canvas
           shadows={false}
           camera={{
-            position: [38, 50, 66],
+            position: [48, 62, 84],
             fov: 40
           }}
           dpr={1}
@@ -3359,12 +3359,12 @@ export default function HotelExterior({ entrar }) {
             enableZoom
             enableDamping
             dampingFactor={0.08}
-            rotateSpeed={0.65}
-            zoomSpeed={0.8}
+            rotateSpeed={0.5}
+            zoomSpeed={0.65}
             panSpeed={0.7}
             autoRotate={false}
             minDistance={7}
-            maxDistance={100}
+            maxDistance={150}
             maxPolarAngle={Math.PI / 2.2}
           />
 
@@ -3482,6 +3482,7 @@ export default function HotelExterior({ entrar }) {
     </div>
   );
 }
+
 
 
 
