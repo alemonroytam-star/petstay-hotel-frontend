@@ -1,4 +1,4 @@
-
+﻿
 import { useState, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Link } from 'react-router-dom';
@@ -1210,7 +1210,7 @@ function CamaraHotel({ area, controles, solicitud }) {
 }
 
 // Escenario principal
-export default function HotelScene() {
+export default function HotelExterior({ entrar }) {
   const [area, setArea] = useState(null);
   const [solicitud, setSolicitud] = useState(0);
   const controles = useRef();
@@ -1362,6 +1362,21 @@ export default function HotelScene() {
               flexWrap: 'wrap',
               gap: '12px'
             }}>
+              <button
+                onClick={() => entrar(area)}
+                style={{
+                  padding: '12px 20px',
+                  background: '#ef8525',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '10px',
+                  fontWeight: 'bold',
+                  cursor: 'pointer'
+                }}
+              >
+                Entrar a {area}
+              </button>
+
               <Link
                 to={destinos[area].ruta}
                 style={{
@@ -1414,3 +1429,4 @@ export default function HotelScene() {
     </div>
   );
 }
+
