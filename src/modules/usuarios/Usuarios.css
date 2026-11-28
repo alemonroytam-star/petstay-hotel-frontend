@@ -1,0 +1,208 @@
+/* PetStay Hotel - Estilos del módulo Usuarios.
+   Las clases empiezan por "us-" para no chocar con los demás módulos.
+   Usa los colores definidos en src/index.css (--primary, --accent, etc.). */
+
+.us-page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* ---------- Encabezado de página ---------- */
+.us-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.us-cabecera h1 {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.us-cabecera p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.us-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b5e4b;
+}
+
+/* ---------- Tarjetas ---------- */
+.us-tarjeta {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #163d3510;
+}
+
+.us-bloque {
+  padding: 24px;
+}
+
+.us-bloque h2 {
+  margin: 0 0 18px;
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+/* ---------- Botones ---------- */
+.us-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.us-btn--primario {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.us-btn--primario:hover {
+  background: #de7a62;
+}
+
+.us-btn--borde {
+  background: var(--white);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.us-btn--suave {
+  padding: 8px 16px;
+  background: #e3f3ec;
+  color: #1b5e4b;
+}
+
+/* ---------- Etiquetas de rol y estado ---------- */
+.us-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.us-badge--verde { background: #e3f3ec; color: #1b5e4b; }
+.us-badge--amarillo { background: #fbefc8; color: #6f5200; }
+.us-badge--azul { background: #e1ecf8; color: #1f4f82; }
+.us-badge--gris { background: #e8eeeb; color: #4d5f57; }
+
+/* ---------- Pantalla 1: tabla de usuarios ---------- */
+.us-tabla-contenedor {
+  overflow-x: auto;
+}
+
+.us-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.us-tabla th {
+  padding: 14px 16px;
+  background: #f1f5f3;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.us-tabla td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.us-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.us-nombre {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+/* Círculo con la inicial del usuario */
+.us-inicial {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dcefe5, #a8d5c8);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ---------- Pantallas 2 y 3: formulario ---------- */
+.us-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+.us-campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.us-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.us-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.us-input:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px #68b9a340;
+}
+
+.us-acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 700px) {
+  .us-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
