@@ -1,0 +1,169 @@
+/* PetStay Hotel - Estilos del módulo Servicios.
+   Las clases empiezan por "sv-" para no chocar con los demás módulos.
+   Usa los colores definidos en src/index.css (--primary, --accent, etc.). */
+
+.sv-page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* ---------- Encabezado de página ---------- */
+.sv-cabecera {
+  margin-bottom: 28px;
+}
+
+.sv-cabecera h1 {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.sv-cabecera p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.sv-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b5e4b;
+}
+
+/* ---------- Pantalla 1: tarjetas ---------- */
+.sv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sv-tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #163d3510;
+}
+
+/* Cuadro verde claro que contiene el icono */
+.sv-icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #e3f3ec;
+  color: #1b5e4b;
+}
+
+.sv-tarjeta h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.sv-descripcion {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+/* Precio a la izquierda y botón a la derecha, siempre al fondo de la tarjeta */
+.sv-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.sv-precio {
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.sv-btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: #e3f3ec;
+  color: #1b5e4b;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.sv-btn:hover {
+  background: #d3ebe0;
+}
+
+/* ---------- Pantalla 2: detalles ---------- */
+.sv-detalle {
+  max-width: 720px;
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #163d3510;
+}
+
+.sv-detalle-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.sv-detalle-encabezado h1 {
+  margin: 0 0 4px;
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+.sv-icono--grande {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0;
+  border-radius: 16px;
+}
+
+.sv-detalle h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+.sv-incluye {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-incluye li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f1f5f3;
+  font-weight: 600;
+}
+
+.sv-incluye svg {
+  flex-shrink: 0;
+  color: #1b5e4b;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 800px) {
+  .sv-grid {
+    grid-template-columns: 1fr;
+  }
+}

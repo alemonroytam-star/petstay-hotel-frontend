@@ -1,9 +1,16 @@
-﻿// Componente inicial del modulo Pagos.
+﻿import { Routes, Route } from 'react-router-dom';
+import ListaPagos from '../modules/pagos/ListaPagos.jsx';
+import DetallePago from '../modules/pagos/DetallePago';
+import '../modules/pagos/Pagos.css';
+
+// Módulo Pagos: muestra una pantalla u otra según la dirección:
+//   /pagos             -> historial de pagos
+//   /pagos/PAG-003     -> detalle del pago
 export default function Pagos() {
   return (
-    <section>
-      <h1>Pagos</h1>
-      <p>Modulo en desarrollo - PetStay Hotel</p>
-    </section>
+    <Routes>
+      <Route index element={<ListaPagos />} />
+      <Route path=":id" element={<DetallePago />} />
+    </Routes>
   );
 }
