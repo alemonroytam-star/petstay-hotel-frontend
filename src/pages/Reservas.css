@@ -1,0 +1,291 @@
+/* PETSTAY HOTEL - MÓDULO DE RESERVAS */
+/* Estilos específicos del módulo */
+
+/* 1. Contenedor principal */
+.ps-reservas {
+    width: 100%;
+    color: var(--text);
+}
+
+/* 2. Encabezado de reservas */
+.ps-reservas .reservas-encabezado {
+    background: linear-gradient(135deg, var(--primary), #286B59);
+    color: var(--white);
+    padding: 28px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* 3. Título del encabezado */
+.ps-reservas h1 {
+    margin: 0 0 8px;
+}
+
+/* 4. Descripción del encabezado */
+.ps-reservas .reservas-encabezado p {
+    margin: 0;
+}
+
+/* 5. Botón de nueva reserva */
+.ps-reservas .btn-nueva-reserva {
+    background: var(--accent);
+    color: var(--primary);
+    border: none;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+/* 6. Efecto al pasar el ratón sobre el botón */
+.ps-reservas .btn-nueva-reserva:hover {
+    background: #DE7960;
+}
+/* 7. Distribución de las tarjetas de resumen */
+.ps-reservas .resumen-reservas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* 8. Diseño individual de cada tarjeta */
+.ps-reservas .tarjeta-resumen {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+
+/* 9. Descripción de cada indicador */
+.ps-reservas .tarjeta-resumen p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+}
+
+/* 10. Número principal de cada indicador */
+.ps-reservas .tarjeta-resumen h2 {
+    color: var(--primary);
+    font-size: 32px;
+    margin: 10px 0 0;
+}
+/* 11. Contenedor del listado de reservas */
+.ps-reservas .tabla-reservas {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    overflow-x: auto;
+}
+
+/* 12. Título del listado */
+.ps-reservas .tabla-reservas h2 {
+    color: var(--primary);
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+/* 13. Estructura general de la tabla */
+.ps-reservas table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* 14. Encabezados de la tabla */
+.ps-reservas th {
+    background: var(--primary);
+    color: var(--white);
+    padding: 14px;
+    font-size: 14px;
+}
+
+/* 15. Celdas de información */
+.ps-reservas td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+/* 16. Efecto al pasar el cursor sobre una fila */
+.ps-reservas tbody tr:hover {
+    background: var(--background);
+}
+
+/* 17. Diseño general de los indicadores */
+.ps-reservas .estado {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 18. Estado de reserva confirmada */
+.ps-reservas .confirmada {
+    background: #DDF3E8;
+    color: #246B48;
+}
+
+/* 19. Estado de reserva pendiente */
+.ps-reservas .pendiente {
+    background: #FFF1D6;
+    color: #946200;
+}
+/* 20. Contenedor del buscador y los filtros */
+.ps-reservas .filtros-reservas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+/* 21. Campo de búsqueda */
+.ps-reservas .filtros-reservas input {
+    flex: 1 1 380px;
+    width: 100%;
+    min-width: 280px;
+    height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* 22. Selector de estados */
+.ps-reservas .filtros-reservas select {
+    flex: 0 0 210px;
+    height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* 23. Efecto al seleccionar los campos */
+.ps-reservas .filtros-reservas input:focus,
+.ps-reservas .filtros-reservas select:focus {
+    border-color: var(--secondary);
+    outline: none;
+}
+
+/* 24. Botón para limpiar los filtros */
+.ps-reservas .btn-limpiar {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    min-width: 100px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* 25. Efecto al pasar el mouse */
+.ps-reservas .btn-limpiar:hover {
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+/* FORMULARIO DE NUEVA RESERVA */
+
+.ps-reservas .formulario-reserva {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.ps-reservas .formulario-reserva h2 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+.ps-reservas .campos-reserva {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.ps-reservas .campo-reserva {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ps-reservas .campo-reserva label {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.ps-reservas .campo-reserva input,
+.ps-reservas .campo-reserva select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+}
+
+.ps-reservas .acciones-formulario {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.ps-reservas .btn-guardar {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-weight: 600;
+}
+
+.ps-reservas .btn-cancelar {
+    background: var(--background);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-weight: 600;
+}
+
+.ps-reservas .btn-guardar:hover {
+    background: #286B59;
+}
+
+.ps-reservas .btn-cancelar:hover {
+    background: var(--border);
+}
+
+@media (max-width: 650px) {
+    .ps-reservas .campos-reserva {
+        grid-template-columns: 1fr;
+    }
+}
