@@ -11,6 +11,7 @@ import {
 import { Link } from 'react-router-dom';
 import '../styles/Inicio.css';
 import HotelScene from '../three/HotelScene';
+import ExperienciaPetStay from '../components/ExperienciaPetStay';
 
 export default function Inicio() {
   const accesos = [
@@ -56,13 +57,11 @@ export default function Inicio() {
           </span>
 
           <h1>
-            Un mundo de bienestar para cada mascota.
+            Sus vacaciones, tu tranquilidad.
           </h1>
 
           <p>
-            Descubre una nueva experiencia de alojamiento,
-            cuidado y diversión para quienes hacen
-            especial nuestra vida.
+            Un mundo de aventuras, amor y patitas felices. Porque quienes llenan nuestra vida de alegria tambien merecen unas vacaciones inolvidables.
           </p>
 
           <Link to="/reservas" className="hero-boton">
@@ -133,6 +132,8 @@ export default function Inicio() {
         )}
       </div>
 
+    <ExperienciaPetStay />
     </section>
   );
 }
+
