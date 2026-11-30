@@ -1,4 +1,5 @@
-﻿
+﻿import PetStayJuegos from '../components/PetStayJuegos';
+
 import { motion } from 'motion/react';
 import {
   PawPrint,
@@ -133,7 +134,9 @@ export default function Inicio() {
       </div>
 
     <ExperienciaPetStay />
+      <PetStayJuegos />
     </section>
   );
 }
+
 
