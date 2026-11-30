@@ -280,3 +280,136 @@
 @media(prefers-reduced-motion:reduce) {
   .psj-avatar { animation: none; }
 }
+
+/* PETSTAY - AVENTURA CANINA */
+.psj-aventura-titulo > span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: #b07c39;
+}
+.psj-aventura-titulo h3 {
+  font-size: 30px;
+  margin-top: 10px;
+}
+.psj-aventura-hud {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+.psj-aventura-hud > div {
+  background: #edf5ef;
+  border: 1px solid #d9e8de;
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+.psj-aventura-hud small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.psj-aventura-hud strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 5px;
+}
+.psj-aventura-pista {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  border: 7px solid #e6cba0;
+  border-radius: 28px;
+  background: repeating-linear-gradient(
+    90deg,#91bd79 0px,#91bd79 50px,
+    #9bc684 50px,#9bc684 100px
+  );
+  box-shadow: inset 0 0 45px #416c3530;
+  touch-action: none;
+}
+.psj-aventura-camino {
+  position: absolute;
+  inset: 25% 18%;
+  border: 24px solid #e6c99c;
+  border-radius: 48%;
+  box-shadow: 0 3px 10px #56784430;
+  pointer-events: none;
+}
+.psj-decoracion {
+  position: absolute;
+  font-size: 54px;
+  filter: drop-shadow(3px 6px 3px #35502d40);
+  pointer-events: none;
+}
+.psj-aventura-perro {
+  position: absolute;
+  width: 90px;
+  transform: translate(-50%,-50%);
+  transition: left .14s linear, top .14s linear;
+  z-index: 3;
+  pointer-events: none;
+}
+.psj-aventura-perro svg {
+  display: block;
+  width: 100%;
+}
+.psj-aventura-pelota {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  font-size: 30px;
+  filter: drop-shadow(0 5px 3px #385a3660);
+  pointer-events: none;
+  animation: psj-ball 1s infinite alternate;
+}
+@keyframes psj-ball {
+  from { margin-top: 0; }
+  to { margin-top: -8px; }
+}
+.psj-aventura-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #163c30b8;
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.psj-aventura-overlay > span {
+  font-size: 48px;
+}
+.psj-aventura-overlay h3 {
+  color: white;
+  font-size: 30px;
+}
+.psj-aventura-overlay button {
+  background: #f4c879;
+  color: #284e40;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 24px;
+  font-weight: 800;
+}
+.psj-aventura-ayuda {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 0 0;
+  font-size: 13px;
+}
+@media(max-width:650px) {
+  .psj-aventura-hud { grid-template-columns: repeat(2,1fr); }
+  .psj-aventura-pista { height: 320px; }
+  .psj-aventura-perro { width: 65px; }
+  .psj-decoracion { font-size: 35px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .psj-aventura-pelota { animation: none; }
+  .psj-aventura-perro { transition: none; }
+}
