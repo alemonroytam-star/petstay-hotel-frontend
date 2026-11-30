@@ -23,8 +23,8 @@ function App() {
           <Route path="mascotas/*" element={<Mascotas />} />
           <Route path="habitaciones" element={<Habitaciones />} />
           <Route path="reservas" element={<Reservas />} />
-          <Route path="servicios" element={<Servicios />} />
-          <Route path="pagos" element={<Pagos />} />
+          <Route path="servicios/*" element={<Servicios />} />
+          <Route path="pagos/*" element={<Pagos />} />
         </Route>
       </Routes>
     </BrowserRouter>

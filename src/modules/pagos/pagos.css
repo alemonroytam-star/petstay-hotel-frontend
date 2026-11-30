@@ -1,0 +1,359 @@
+/* PetStay Hotel - Estilos del módulo Pagos.
+   Las clases empiezan por "pg-" para no chocar con los demás módulos.
+   Usa los colores definidos en src/index.css (--primary, --accent, etc.). */
+
+.pg-page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* ---------- Encabezado de página ---------- */
+.pg-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pg-cabecera h1 {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.pg-cabecera p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pg-titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.pg-titulo h1 {
+  margin: 0;
+}
+
+.pg-acciones-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pg-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b5e4b;
+}
+
+/* ---------- Tarjetas ---------- */
+.pg-tarjeta {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #163d3510;
+}
+
+.pg-bloque {
+  padding: 24px;
+}
+
+.pg-bloque h2 {
+  margin: 0 0 18px;
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+/* ---------- Botones ---------- */
+.pg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pg-btn--primario {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.pg-btn--primario:hover {
+  background: #de7a62;
+}
+
+.pg-btn--borde {
+  background: var(--white);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.pg-btn--ancho {
+  width: 100%;
+}
+
+/* ---------- Etiquetas de estado ---------- */
+.pg-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pg-badge--verde { background: #e3f3ec; color: #1b5e4b; }
+.pg-badge--amarillo { background: #fbefc8; color: #6f5200; }
+
+/* ---------- Pantalla 1: filtros y tabla ---------- */
+.pg-filtros {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pg-filtro {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pg-filtro:hover {
+  background: #e3f3ec;
+}
+
+.pg-filtro--activo {
+  background: #e3f3ec;
+  color: #1b5e4b;
+}
+
+.pg-tabla-contenedor {
+  overflow-x: auto;
+}
+
+.pg-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.pg-tabla th {
+  padding: 14px 16px;
+  background: #f1f5f3;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pg-tabla td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.pg-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pg-id {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.pg-id:hover {
+  text-decoration: underline;
+}
+
+.pg-monto {
+  font-weight: 700;
+}
+
+/* ---------- Pantalla 2: detalle ---------- */
+.pg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.pg-columna {
+  display: grid;
+  gap: 24px;
+}
+
+.pg-dato {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pg-dato strong {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.pg-mascota {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Círculo pequeño con el icono de la especie */
+.pg-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dcefe5, #a8d5c8);
+  color: var(--primary);
+}
+
+.pg-desglose {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.pg-desglose li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+}
+
+.pg-desglose li span:last-child {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pg-total,
+.pg-saldo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.pg-total strong {
+  font-size: 1.3rem;
+  color: #1b5e4b;
+}
+
+.pg-saldo {
+  margin-top: 12px;
+}
+
+.pg-saldo strong {
+  font-size: 1.5rem;
+  color: #1b5e4b;
+}
+
+.pg-saldo--pendiente,
+.pg-saldo--pendiente strong {
+  color: #9b2c1b;
+}
+
+/* Formulario "Registrar Pago": tarjeta rosada */
+.pg-formulario {
+  background: #fdeeee;
+  border-color: #f0b3b3;
+}
+
+.pg-campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.pg-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.pg-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.pg-input:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px #68b9a340;
+}
+
+.pg-input[readonly] {
+  background: #f1f5f3;
+  font-weight: 700;
+}
+
+/* Historial de transacciones vacío */
+.pg-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+  color: var(--muted);
+}
+
+.pg-vacio p {
+  margin: 0;
+}
+
+.pg-vacio-icono {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e8eeeb;
+  color: #4d5f57;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 900px) {
+  .pg-grid {
+    grid-template-columns: 1fr;
+  }
+}

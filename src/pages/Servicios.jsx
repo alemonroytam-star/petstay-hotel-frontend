@@ -1,9 +1,16 @@
-﻿// Componente inicial del modulo Servicios.
+﻿import { Routes, Route } from 'react-router-dom';
+import ListaServicios from '../modules/servicios/ListaServicios';
+import DetalleServicio from '../modules/servicios/DetalleServicio';
+import '../modules/servicios/Servicios.css';
+
+// Módulo Servicios donde muestra una pantalla u otra según la dirección:
+//   /servicios        -> lista de servicios
+//   /servicios/s1     -> detalles del servicio
 export default function Servicios() {
   return (
-    <section>
-      <h1>Servicios</h1>
-      <p>Modulo en desarrollo - PetStay Hotel</p>
-    </section>
+    <Routes>
+      <Route index element={<ListaServicios />} />
+      <Route path=":id" element={<DetalleServicio />} />
+    </Routes>
   );
 }
