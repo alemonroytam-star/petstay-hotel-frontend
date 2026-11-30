@@ -172,3 +172,276 @@
   height: 100%;
   object-fit: contain;
 }
+/* PETSTAY SIDEBAR PREMIUM */
+
+.app-layout {
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.sidebar-petstay {
+  box-sizing: border-box;
+  padding: 24px 18px;
+  background:
+    radial-gradient(circle at top left,#34766555,transparent 45%),
+    linear-gradient(160deg,#173e35,#0b2924);
+  scrollbar-width: thin;
+  scrollbar-color: #438e7c transparent;
+}
+
+.sidebar-petstay .brand {
+  margin-bottom: 24px;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.sidebar-petstay .brand-icon {
+  width: 65px;
+  height: 65px;
+  box-shadow: none;
+}
+
+.sidebar-petstay .brand h2 {
+  font-size: 28px;
+  color: #fff;
+}
+
+.sidebar-petstay .brand span {
+  color: #f4cf91;
+  letter-spacing: 2px;
+}
+
+.sidebar-bienvenida {
+  position: relative;
+  padding: 18px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg,#ffffff14,#ffffff05);
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sidebar-bienvenida strong {
+  color: #ffda9c;
+  font-size: 17px;
+}
+
+.sidebar-bienvenida p {
+  color: #d5e7e0;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 8px 0 0;
+}
+
+.sidebar-huellita {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  color: #f4cf91;
+  transform: rotate(-15deg);
+}
+
+.sidebar-petstay .navigation {
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.sidebar-petstay .menu-label {
+  color: #a8d5c8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 8px 4px;
+}
+
+.sidebar-petstay .nav-link {
+  position: relative;
+  gap: 11px;
+  padding: 13px 12px;
+  font-size: 14px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 13px;
+}
+
+.sidebar-petstay .nav-link > svg {
+  flex-shrink: 0;
+}
+
+.sidebar-petstay .nav-link span {
+  flex: 1;
+}
+
+.sidebar-petstay .nav-link:hover {
+  background: #ffffff13;
+  border-color: #ffffff15;
+  transform: translateX(3px);
+}
+
+.sidebar-petstay .nav-link.active {
+  color: #173e35;
+  background: linear-gradient(110deg,#f7d5a3,#efb66d);
+  box-shadow: 0 5px 18px #0002;
+}
+
+.sidebar-petstay .nav-link.active svg {
+  color: #24594d !important;
+}
+
+.nav-flecha {
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.nav-link:hover .nav-flecha,
+.nav-link.active .nav-flecha {
+  opacity: 1;
+}
+
+.sidebar-separador {
+  height: 1px;
+  margin: 12px 4px;
+  background: #ffffff20;
+}
+
+.sidebar-petstay .sidebar-footer {
+  padding: 0;
+  overflow: hidden;
+  margin-top: 26px;
+  border-radius: 18px;
+  background: #ffffff0d;
+  flex-shrink: 0;
+}
+
+.sidebar-foto {
+  position: relative;
+  height: 125px;
+  overflow: hidden;
+}
+
+.sidebar-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transition: transform .5s;
+}
+
+.sidebar-foto:hover img {
+  transform: scale(1.08);
+}
+
+.sidebar-foto span {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #fff4df;
+  color: #d78055;
+  border-radius: 50%;
+}
+
+.sidebar-frase {
+  padding: 15px;
+}
+
+.sidebar-frase strong {
+  color: #f4cf91;
+  font-size: 14px;
+}
+
+.sidebar-frase p {
+  min-height: 42px;
+  margin: 8px 0;
+  font-size: 12px;
+  color: #d5e7e0;
+  animation: sidebar-aparecer .5s ease;
+}
+
+.sidebar-puntos {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+}
+
+.sidebar-puntos button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff35;
+  cursor: pointer;
+}
+
+.sidebar-puntos button.activo {
+  background: #f4cf91;
+}
+
+.sidebar-amor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #f4cf91;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+@keyframes sidebar-aparecer {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#album-petstay,
+#juegos-petstay {
+  scroll-margin-top: 24px;
+}
+
+@media(max-width:768px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-petstay {
+    height: auto;
+    padding: 16px;
+  }
+
+  .sidebar-petstay .brand {
+    margin-bottom: 12px;
+  }
+
+  .sidebar-petstay .navigation {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar-petstay .nav-link {
+    white-space: nowrap;
+  }
+
+  .sidebar-bienvenida,
+  .sidebar-separador,
+  .sidebar-petstay .sidebar-footer,
+  .sidebar-petstay .menu-label,
+  .sidebar-amor,
+  .nav-flecha {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .sidebar-frase p {
+    animation: none;
+  }
+
+  .sidebar-petstay .nav-link:hover,
+  .sidebar-foto:hover img {
+    transform: none;
+  }
+}
+

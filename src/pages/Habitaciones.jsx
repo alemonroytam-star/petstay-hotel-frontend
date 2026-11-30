@@ -133,18 +133,23 @@ export default function Habitaciones() {
   const [errorAlmacenamiento, setErrorAlmacenamiento] =
     useState('');
 
+  // Sincroniza las habitaciones con el almacenamiento local.
   useEffect(() => {
-    try {
-      localStorage.setItem(
-        clave,
-        JSON.stringify(habitaciones)
-      );
-      setErrorAlmacenamiento('');
-    } catch {
-      setErrorAlmacenamiento(
-        'No se pudieron guardar los cambios en el navegador.'
-      );
-    }
+    const tarea = setTimeout(() => {
+      try {
+        localStorage.setItem(
+          clave,
+          JSON.stringify(habitaciones)
+        );
+        setErrorAlmacenamiento('');
+      } catch {
+        setErrorAlmacenamiento(
+          'No se pudieron guardar los cambios en el navegador.'
+        );
+      }
+    }, 0);
+
+    return () => clearTimeout(tarea);
   }, [habitaciones]);
 
   useEffect(() => {
@@ -757,3 +762,4 @@ export default function Habitaciones() {
     </section>
   );
 }
+
