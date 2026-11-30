@@ -18,9 +18,8 @@ function App() {
       <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<Inicio />} />
-          <Route path="usuarios" element={<Usuarios />} />
-          {/* El "/*" permite que Mascotas tenga sus propias subpáginas:
-              /mascotas/nueva, /mascotas/m1, /mascotas/m1/editar */}
+          {/* El "/*" permite que cada módulo tenga sus propias subpáginas */}
+          <Route path="usuarios/*" element={<Usuarios />} />
           <Route path="mascotas/*" element={<Mascotas />} />
           <Route path="habitaciones" element={<Habitaciones />} />
           <Route path="reservas" element={<Reservas />} />
