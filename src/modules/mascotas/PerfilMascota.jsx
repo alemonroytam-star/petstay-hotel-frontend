@@ -40,7 +40,7 @@ export default function PerfilMascota() {
       {/* Encabezado */}
       <div className="mc-tarjeta mc-encabezado">
         <div className="mc-avatar">
-          <Icono size={48} />
+          {m.foto ? <img src={m.foto} alt={m.nombre} /> : <Icono size={48} />}
         </div>
         <div className="mc-encabezado-info">
           <div className="mc-encabezado-fila">
@@ -143,4 +143,5 @@ export default function PerfilMascota() {
     </section>
   );
 }
+
 

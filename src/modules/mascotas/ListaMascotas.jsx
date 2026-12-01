@@ -26,7 +26,7 @@ export default function ListaMascotas() {
           return (
             <article key={m.id} className="mc-tarjeta">
               <div className="mc-foto">
-                <Icono size={64} />
+                {m.foto ? <img src={m.foto} alt={m.nombre} loading="lazy" /> : <Icono size={64} />}
               </div>
 
               <div className="mc-mascota-cuerpo">
@@ -53,4 +53,5 @@ export default function ListaMascotas() {
     </section>
   );
 }
+
 

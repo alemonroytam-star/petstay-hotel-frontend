@@ -1,4 +1,5 @@
-﻿import { Link, useNavigate, useParams } from 'react-router-dom';
+﻿import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, CloudUpload } from 'lucide-react';
 import { obtenerMascotas, guardarMascotas } from './datos';
 import { obtenerUsuarios } from '../usuarios/datos';
@@ -32,9 +33,58 @@ export default function FormularioMascota() {
   const m = mascotas.find((mascota) => mascota.id === id) ?? {}; // {} = formulario vacío
   const volver = editando ? `/mascotas/${id}` : '/mascotas';
 
+  const [foto, setFoto] = useState(m.foto ?? '');
+  const [procesando, setProcesando] = useState(false);
+
+  function cargarFoto(archivo) {
+    if (!archivo) return;
+
+    if (!['image/jpeg','image/png','image/webp'].includes(archivo.type)) {
+      alert('Selecciona una imagen JPG, PNG o WEBP.');
+      return;
+    }
+
+    if (archivo.size > 5 * 1024 * 1024) {
+      alert('La imagen no puede superar los 5 MB.');
+      return;
+    }
+
+    setProcesando(true);
+    const url = URL.createObjectURL(archivo);
+    const imagen = new Image();
+
+    imagen.onload = () => {
+      try {
+        const escala = Math.min(1, 700 / Math.max(imagen.width, imagen.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(imagen.width * escala));
+        canvas.height = Math.max(1, Math.round(imagen.height * escala));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(imagen, 0, 0, canvas.width, canvas.height);
+        setFoto(canvas.toDataURL('image/jpeg', 0.75));
+      } catch {
+        alert('No se pudo procesar la imagen.');
+      } finally {
+        URL.revokeObjectURL(url);
+        setProcesando(false);
+      }
+    };
+
+    imagen.onerror = () => {
+      URL.revokeObjectURL(url);
+      setProcesando(false);
+      alert('No se pudo abrir la imagen.');
+    };
+
+    imagen.src = url;
+  }
+
   // Guarda las mascotas en el almacenamiento local.
   const guardar = (evento) => {
     evento.preventDefault();
+    if (procesando) return;
 
     const campo = nombre =>
       evento.currentTarget.querySelector('#mc-' + nombre).value.trim();
@@ -45,6 +95,7 @@ export default function FormularioMascota() {
     const registro = {
       ...m,
       id: id ?? crypto.randomUUID(),
+      foto,
       nombre: campo('nombre'),
       especie: campo('especie'),
       raza: campo('raza'),
@@ -165,11 +216,11 @@ export default function FormularioMascota() {
           <div className="mc-columna">
             <section className="mc-tarjeta mc-bloque">
               <h2>Foto de la Mascota</h2>
-              <label className="mc-zona-foto">
-                <input type="file" accept="image/png, image/jpeg" className="mc-sr-only" />
-                <CloudUpload size={32} />
-                <strong>Arrastra una imagen o haz clic para subir</strong>
-                <small>Formatos: JPG, PNG. Tamaño máximo: 5MB</small>
+              <label className="mc-zona-foto" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); if (!procesando) cargarFoto(e.dataTransfer.files[0]); }}>
+                <input type="file" accept="image/png,image/jpeg,image/webp" className="mc-sr-only" disabled={procesando} onChange={e => cargarFoto(e.target.files[0])} />
+                {foto ? <img src={foto} className="mc-foto-preview" alt="Vista previa de la mascota" /> : <CloudUpload size={32} />}
+                <strong>{procesando ? "Procesando imagen..." : foto ? "Haz clic para cambiar la foto" : "Arrastra una imagen o haz clic para subir"}</strong>
+                <small>Formatos: JPG, PNG, WEBP. Maximo: 5 MB</small>
               </label>
             </section>
 
@@ -207,7 +258,7 @@ export default function FormularioMascota() {
           <Link to={volver} className="mc-btn mc-btn--borde">
             Cancelar
           </Link>
-          <button type="submit" className="mc-btn mc-btn--primario">
+          <button type="submit" disabled={procesando} className="mc-btn mc-btn--primario">
             {editando ? 'Guardar Cambios' : 'Registrar Mascota'}
           </button>
         </div>
@@ -215,4 +266,5 @@ export default function FormularioMascota() {
     </section>
   );
 }
+
 

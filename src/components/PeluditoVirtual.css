@@ -1,0 +1,69 @@
+﻿.pv-juego {color:#24594d;}
+.pv-cabecera {display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;}
+.pv-cabecera small {color:#b48243;letter-spacing:2px;font-weight:800;}
+.pv-cabecera h3 {font-size:30px;margin:10px 0;}
+.pv-monedas {background:#fff0ce;padding:14px 22px;border-radius:18px;font-size:23px;font-weight:800;}
+.pv-nivel {display:flex;align-items:center;gap:14px;margin:20px 0;flex-wrap:wrap;}
+.pv-nivel progress {flex:1;min-width:100px;height:15px;accent-color:#438e7c;}
+.pv-tabs,.pv-opciones {display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.pv-juego button {border:1px solid #d5e5db;background:white;color:#24594d;padding:12px 18px;border-radius:14px;font-weight:700;cursor:pointer;}
+.pv-juego button:hover:not(:disabled) {background:#fff0d8;}
+.pv-juego button.activo {background:#24594d;color:white;}
+.pv-juego button:disabled {opacity:.55;cursor:default;}
+.pv-escenario {height:390px;position:relative;overflow:hidden;isolation:isolate;border-radius:24px;background:linear-gradient(#f5e8d6 70%,#c9a582 70%);transition:background .4s;}
+.pv-escenario.noche {background:linear-gradient(#526781 70%,#82766d 70%);}
+.pv-ventana {position:absolute;left:8%;top:9%;width:24%;height:37%;border:9px solid white;border-radius:45% 45% 5px 5px;background:linear-gradient(#a8d9ef,#e4f4ff);display:grid;place-items:center;font-size:45px;box-shadow:0 4px 12px #73563d20;}
+.pv-cuadro {position:absolute;right:12%;top:10%;border:8px solid #b58d68;background:#fff5df;padding:12px;font-size:30px;border-radius:8px;transform:rotate(4deg);}
+.pv-alfombra {position:absolute;left:25%;right:25%;bottom:5%;height:24%;border-radius:50%;background:#83b7a4;border:8px solid #e1efe6;}
+.pv-cama {position:absolute;left:4%;bottom:8%;width:25%;height:19%;border:10px solid #b88464;border-radius:40%;background:#f1d7bd;display:grid;place-items:center;color:#b88464;font-size:30px;}
+.pv-cama.premium {background:#f5d485;border-color:#b98b38;}
+.pv-comedero {position:absolute;right:8%;bottom:7%;background:#e0a55d;border-radius:10px 10px 30px 30px;padding:7px 24px;font-size:25px;}
+.pv-juguete {position:absolute;right:22%;bottom:23%;font-size:36px;}
+.pv-personaje {position:absolute;width:min(53%,285px);height:auto;left:50%;bottom:9%;transform:translateX(-50%);filter:drop-shadow(0 8px 5px #62452a20);animation:pv-respirar 3s infinite ease-in-out;}
+.pv-nombre {position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#fff9e9;padding:6px 18px;border-radius:20px;font-weight:800;max-width:90%;overflow:hidden;text-overflow:ellipsis;}
+.pv-efecto {position:absolute;left:50%;top:12%;font-size:55px;animation:pv-flotar 1.8s both;pointer-events:none;}
+.pv-jugar,.pv-acariciar {animation:pv-salto .5s infinite alternate;}
+.pv-dormir {animation:pv-respirar 4s infinite;}
+.pv-banar,.pv-comer {animation:pv-salto .35s infinite alternate;}
+.pv-mensaje {background:#fff4dc;border-radius:15px;padding:13px;text-align:center;font-weight:700;}
+.pv-indicadores {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0;}
+.pv-indicadores span {display:flex;justify-content:space-between;gap:8px;font-size:14px;}
+.pv-barra {height:13px;background:#eaf0eb;border-radius:20px;overflow:hidden;margin-top:8px;}
+.pv-barra div {height:100%;border-radius:20px;transition:width .4s;}
+.pv-acciones {display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.pv-acciones button {padding:12px 6px;background:#f2f8f3;}
+.pv-acciones span {display:block;font-size:30px;margin-bottom:6px;}
+.pv-logro {margin-top:20px;padding:14px;background:#e9f4ed;border-radius:14px;text-align:center;}
+.pv-vestidor {padding:18px;background:#f4f8f4;border-radius:18px;}
+.pv-vestidor input {display:block;max-width:100%;padding:12px;border:1px solid #b9d9c8;border-radius:10px;margin-top:8px;font:inherit;}
+.pv-colores {display:flex;flex-wrap:wrap;gap:12px;margin:15px 0;}
+.pv-colores button {width:45px;height:45px;border-radius:50%;padding:0;}
+.pv-colores button.seleccionado {outline:3px solid #438e7c;outline-offset:3px;}
+.pv-tienda {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px;}
+.pv-tienda article {padding:18px 10px;background:#f7f5ec;border:1px solid #eadfc9;border-radius:18px;text-align:center;}
+.pv-tienda article>span {font-size:45px;}
+.pv-tienda h4 {margin:10px 0;}
+.pv-pie {display:block;text-align:center;margin-top:24px;color:#667d70;}
+@keyframes pv-respirar {
+  0%,100% {transform:translateX(-50%) scale(1);}
+  50% {transform:translateX(-50%) scale(1.025);}
+}
+@keyframes pv-salto {
+  from {transform:translate(-50%,0);}
+  to {transform:translate(-50%,-15px);}
+}
+@keyframes pv-flotar {
+  from {transform:translate(-50%,20px);opacity:1;}
+  to {transform:translate(-50%,-35px);opacity:0;}
+}
+@media(max-width:650px) {
+  .pv-escenario {height:290px;}
+  .pv-acciones {grid-template-columns:repeat(3,1fr);}
+  .pv-indicadores {grid-template-columns:1fr;}
+  .pv-cuadro {font-size:18px;}
+  .pv-ventana {font-size:28px;}
+  .pv-comedero {padding:5px 12px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .pv-personaje,.pv-efecto {animation:none;}
+}

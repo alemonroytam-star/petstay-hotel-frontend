@@ -346,7 +346,7 @@
   position: absolute;
   width: 90px;
   transform: translate(-50%,-50%);
-  transition: left .14s linear, top .14s linear;
+  transition: none;
   z-index: 3;
   pointer-events: none;
 }
@@ -413,3 +413,4 @@
   .psj-aventura-pelota { animation: none; }
   .psj-aventura-perro { transition: none; }
 }
+

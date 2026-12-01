@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from 'react';
+﻿import PeluditoVirtual from './PeluditoVirtual';
+import { useState, useEffect } from 'react';
 import './PetStayJuegos.css';
 
 function leer(clave, defecto) {
@@ -50,29 +51,72 @@ function Pelotas() {
   useEffect(() => {
     if (!activo) return;
 
-    function mover(e) {
-      const teclas = {
-        ArrowUp: [0, -5], w: [0, -5],
-        ArrowDown: [0, 5], s: [0, 5],
-        ArrowLeft: [-4, 0], a: [-4, 0],
-        ArrowRight: [4, 0], d: [4, 0]
-      };
+    const teclas = new Set();
+    const direcciones = {
+      arrowup: [0,-1], w: [0,-1],
+      arrowdown: [0,1], s: [0,1],
+      arrowleft: [-1,0], a: [-1,0],
+      arrowright: [1,0], d: [1,0]
+    };
 
-      const paso = teclas[e.key];
-      if (!paso || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+    function presionar(e) {
+      const tecla = e.key.toLowerCase();
+      if (!direcciones[tecla] ||
+        ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
       e.preventDefault();
-
-      if (paso[0]) setDireccion(paso[0] > 0 ? 1 : -1);
-
-      setPerro(p => ({
-        x: Math.max(5, Math.min(95, p.x + paso[0])),
-        y: Math.max(12, Math.min(88, p.y + paso[1]))
-      }));
+      teclas.add(tecla);
     }
 
-    window.addEventListener('keydown', mover);
-    return () => window.removeEventListener('keydown', mover);
-  }, [activo]);
+    function soltar(e) {
+      teclas.delete(e.key.toLowerCase());
+    }
+
+    function limpiar() {
+      teclas.clear();
+    }
+
+    let frame;
+    let anterior = performance.now();
+
+    function actualizar(ahora) {
+      const dt = Math.min((ahora - anterior) / 1000, 0.05);
+      anterior = ahora;
+
+      let x = 0;
+      let y = 0;
+
+      teclas.forEach(tecla => {
+        x += direcciones[tecla][0];
+        y += direcciones[tecla][1];
+      });
+
+      if (x || y) {
+        const longitud = Math.hypot(x,y);
+        const velocidad = Math.min(65,38 + nivel * 3);
+
+        if (x) setDireccion(x > 0 ? 1 : -1);
+
+        setPerro(p => ({
+          x: Math.max(5,Math.min(95,p.x + x / longitud * velocidad * dt)),
+          y: Math.max(12,Math.min(88,p.y + y / longitud * velocidad * dt * 1.4))
+        }));
+      }
+
+      frame = requestAnimationFrame(actualizar);
+    }
+
+    window.addEventListener('keydown',presionar);
+    window.addEventListener('keyup',soltar);
+    window.addEventListener('blur',limpiar);
+    frame = requestAnimationFrame(actualizar);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('keydown',presionar);
+      window.removeEventListener('keyup',soltar);
+      window.removeEventListener('blur',limpiar);
+    };
+  }, [activo, nivel]);
 
   useEffect(() => {
     if (!activo) return;
@@ -268,123 +312,6 @@ function Memoria() {
 }
 
 // Mascota virtual con progreso local.
-function MascotaVirtual() {
-  const [nombre, setNombre] = useState(() =>
-    leer('petstay-nombre', 'Canelo')
-  );
-
-  const [estado, setEstado] = useState(() =>
-    leer('petstay-mascota', {
-      felicidad: 70,
-      alimento: 60,
-      energia: 80,
-      higiene: 70
-    })
-  );
-
-  const [mensaje, setMensaje] = useState(
-    '¡Hola! Estoy feliz de verte.'
-  );
-
-  useEffect(() => {
-    guardar('petstay-mascota', estado);
-    guardar('petstay-nombre', nombre);
-  }, [estado, nombre]);
-
-  function cuidar(accion) {
-    const cambios = {
-      comer: [10, 25, 5, -5],
-      jugar: [25, -10, -15, -5],
-      acariciar: [20, 0, 0, 0],
-      dormir: [5, -5, 30, 0],
-      banar: [5, 0, -5, 30]
-    };
-
-    const frases = {
-      comer: '¡Ñam! Estaba delicioso.',
-      jugar: '¡Qué divertido! Moviendo la colita.',
-      acariciar: '¡Me encantan tus caricias!',
-      dormir: 'Zzz... una siestica.',
-      banar: '¡Estoy limpio y esponjoso!'
-    };
-
-    setEstado(prev => {
-      const nuevo = { ...prev };
-      Object.keys(nuevo).forEach((clave, i) => {
-        nuevo[clave] = Math.max(
-          0, Math.min(100, prev[clave] + cambios[accion][i])
-        );
-      });
-      return nuevo;
-    });
-
-    setMensaje(frases[accion]);
-  }
-
-  return (
-    <div className="psj-panel">
-      <h3>🐶 Mi peludito virtual</h3>
-      <p>Adopta un amiguito digital y cuídalo con amor.</p>
-
-      <div className="psj-mascota">
-        <label>
-          Nombre de tu mascota
-          <input
-            value={nombre}
-            maxLength={24}
-            onChange={e => setNombre(e.target.value)}
-          />
-        </label>
-
-        <div className="psj-habitacion">
-          <span className="psj-avatar">🐶</span>
-          <span className="psj-juguetes">🦴 🎾 🧸</span>
-        </div>
-
-        <h3>{nombre || 'Mi peludito'}</h3>
-        <p aria-live="polite">{mensaje}</p>
-
-        <div className="psj-indicadores">
-          {[
-            ['felicidad','💛 Felicidad','#e7aa45'],
-            ['alimento','🍖 Alimentación','#df8968'],
-            ['energia','⚡ Energía','#65a8ce'],
-            ['higiene','🫧 Higiene','#69ad91']
-          ].map(([clave, texto, color]) => (
-            <div key={clave}>
-              <div className="psj-indicador-titulo">
-                <span>{texto}</span>
-                <strong>{estado[clave]}%</strong>
-              </div>
-              <div className="psj-barra">
-                <div style={{
-                  width: `${estado[clave]}%`,
-                  background: color
-                }} />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="psj-cuidados">
-          {[
-            ['comer','🍖 Alimentar'],
-            ['jugar','🎾 Jugar'],
-            ['acariciar','💛 Acariciar'],
-            ['dormir','🌙 Dormir'],
-            ['banar','🫧 Bañar']
-          ].map(([accion, texto]) => (
-            <button
-              key={accion}
-              onClick={() => cuidar(accion)}
-            >{texto}</button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function PetStayJuegos() {
   const [juego, setJuego] = useState('pelotas');
 
@@ -400,7 +327,7 @@ export default function PetStayJuegos() {
 
       <div className="psj-selector">
         {[
-          ['pelotas','🎾 Atrapa las pelotas'],
+          ['pelotas','🎾 Aventura canina'],
           ['memoria','🧩 Memoria de patitas'],
           ['mascota','🐶 Mi peludito virtual']
         ].map(([id, texto]) => (
@@ -415,10 +342,12 @@ export default function PetStayJuegos() {
 
       {juego === 'pelotas' && <Pelotas />}
       {juego === 'memoria' && <Memoria />}
-      {juego === 'mascota' && <MascotaVirtual />}
+      {juego === 'mascota' && <PeluditoVirtual />}
 
       <small>Hecho para los amantes de las patitas.</small>
     </section>
   );
 }
+
+
 
