@@ -1,12 +1,12 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+﻿import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Dog, Cat, Receipt } from 'lucide-react';
-import { pagos, moneda, calcularTotales, METODOS } from './datos';
+import { obtenerPagos, registrarPago, moneda, calcularTotales, METODOS } from './datos';
 
 // Pantalla 2: detalle de un pago (información, desglose, formulario e historial).
 export default function DetallePago() {
   const { id } = useParams(); // el id viene de la dirección: /pagos/PAG-003
   const navigate = useNavigate();
-  const p = pagos.find((pago) => pago.id === id);
+  const p = obtenerPagos().find((pago) => pago.id === id);
 
   // Si el id no existe, se muestra un mensaje y un enlace para volver.
   if (!p) {
@@ -26,12 +26,22 @@ export default function DetallePago() {
   const Icono = p.especie === 'Gato' ? Cat : Dog;
 
   // Si ya está pagado, hay una transacción en el historial; si no, la lista queda vacía.
-  const transacciones = pendiente ? [] : [{ fecha: p.fechaEmision, metodo: p.metodo, monto: total }];
+  const transacciones = pendiente ? [] : [{ fecha: p.fechaPago ?? p.fechaEmision, metodo: p.metodo, monto: total }];
 
   // No se guarda nada (no hay base de datos): solo se vuelve a la lista.
   const confirmar = (evento) => {
     evento.preventDefault();
-    navigate('/pagos');
+    const formulario = evento.currentTarget;
+    const metodo = formulario.querySelector('#pg-metodo').value;
+    const referencia = formulario.querySelector('#pg-referencia').value;
+    const notas = formulario.querySelector('#pg-notas').value;
+
+    try {
+      registrarPago(p.id, metodo, referencia, notas);
+      navigate('/pagos');
+    } catch {
+      alert('No fue posible guardar el pago.');
+    }
   };
 
   return (
@@ -100,7 +110,7 @@ export default function DetallePago() {
                 <span>{moneda(subtotal)}</span>
               </li>
               <li>
-                <span>IGV (18%)</span>
+                <span>Impuestos no aplicados</span>
                 <span>{moneda(igv)}</span>
               </li>
             </ul>
@@ -120,7 +130,7 @@ export default function DetallePago() {
               <div className="pg-campo">
                 <label className="pg-label" htmlFor="pg-metodo">Método de pago</label>
                 <select id="pg-metodo" className="pg-input" defaultValue="" required>
-                  <option value="">Seleccionar método (Visa, Mastercard, Yape...)</option>
+                  <option value="">Seleccionar método (Visa, Mastercard, Nequi...)</option>
                   {METODOS.map((metodo) => (
                     <option key={metodo}>{metodo}</option>
                   ))}
@@ -186,3 +196,4 @@ export default function DetallePago() {
     </section>
   );
 }
+

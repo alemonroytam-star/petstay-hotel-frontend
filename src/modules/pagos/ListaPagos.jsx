@@ -1,7 +1,7 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
-import { pagos, moneda, calcularTotales } from './datos';
+import { obtenerPagos, moneda, calcularTotales } from './datos';
 
 // Pestañas para filtrar la tabla. "estado" vacío significa "mostrar todos".
 const FILTROS = [
@@ -16,6 +16,7 @@ export default function ListaPagos() {
   const [filtro, setFiltro] = useState('');
 
   // Solo los pagos que coinciden con la pestaña activa.
+  const pagos = obtenerPagos();
   const visibles = pagos.filter((p) => filtro === '' || p.estado === filtro);
 
   // "Registrar Pago" lleva al primer pago pendiente, que es el que tiene el formulario de pago.
@@ -91,3 +92,4 @@ export default function ListaPagos() {
     </section>
   );
 }
+

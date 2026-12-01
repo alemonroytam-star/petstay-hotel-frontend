@@ -1,11 +1,11 @@
-// Pagos de ejemplo del módulo Pagos (no hay base de datos).
+﻿// Pagos de ejemplo del módulo Pagos (no hay base de datos).
 // Cada pago trae sus "conceptos"; el subtotal, el IGV y el total se calculan con calcularTotales().
 
 // Porcentaje de impuesto que se suma al subtotal (18 %).
-const IGV = 0.18;
+const IGV = 0;
 
 // Opciones del selector "Método de pago".
-export const METODOS = ['Tarjeta Visa', 'Tarjeta Mastercard', 'Transferencia', 'Efectivo', 'Yape'];
+export const METODOS = ['Tarjeta Visa', 'Tarjeta Mastercard', 'Transferencia', 'Efectivo', 'Nequi', 'Daviplata'];
 
 // Convierte un número en pesos con puntos: 1091500 -> "$1.091.500"
 export const moneda = (valor) => `$${valor.toLocaleString('es-CO')}`;
@@ -96,7 +96,7 @@ export const pagos = [
     habitacion: 'Habitación Estándar 204',
     fechaEmision: '20/08/2026',
     fechaVencimiento: '27/08/2026',
-    metodo: 'Yape',
+    metodo: 'Nequi',
     estado: 'Pendiente',
     conceptos: [
       { nombre: 'Grooming y Baño', monto: 45000 },
@@ -138,3 +138,138 @@ export const pagos = [
     ]
   }
 ];
+
+
+function leerLocal(clave, inicial = []) {
+  try {
+    const datos = JSON.parse(localStorage.getItem(clave));
+    return Array.isArray(datos) ? datos : inicial;
+  } catch {
+    return inicial;
+  }
+}
+
+export function obtenerReservas() {
+  return leerLocal('petstay-reservas-v1');
+}
+
+export function obtenerPagos() {
+  const guardados = leerLocal('petstay-pagos-v1', pagos);
+  const adicionales = leerLocal('petstay-servicios-v1');
+  const mascotas = leerLocal('petstay-mascotas-v1');
+  const habitaciones = leerLocal('petstay-habitaciones-v1');
+
+  const tarifas = {
+    'CAN-001': 80000,
+    'CAN-002': 40000,
+    'CAN-003': 65000,
+    'FEL-001': 60000,
+    'FEL-002': 35000,
+    'FEL-003': 75000
+  };
+
+  const generados = obtenerReservas()
+    .filter(r => r.estado !== 'Cancelada')
+    .map(r => {
+      const codigo = r.codigo ?? r.id;
+      const id = `PAG-${codigo}`;
+      const anterior = guardados.find(p => p.id === id);
+
+      if (anterior?.estado === 'Pagado') return anterior;
+
+      const mascota = mascotas.find(m => m.id === r.mascotaId);
+      const habitacion = habitaciones.find(h =>
+        h.codigo === r.habitacionCodigo || h.nombre === r.habitacion
+      );
+
+      const iso = f => String(f ?? '').includes('/')
+        ? f.split('/').reverse().join('-')
+        : f;
+
+      const noches = Number(r.noches) ||
+        Math.max(0, (Date.parse(iso(r.salida)) - Date.parse(iso(r.ingreso))) / 86400000) || 0;
+
+      const tarifa = Number(r.precioNoche ?? habitacion?.precio ??
+        tarifas[r.habitacionCodigo] ?? 0);
+
+      const hospedaje = Number(r.total ?? noches * tarifa);
+
+      return {
+        id,
+        reserva: codigo,
+        mascota: r.mascota,
+        propietario: r.propietario,
+        especie: mascota?.especie ?? 'Mascota',
+        raza: mascota?.raza ?? 'Sin especificar',
+        habitacion: r.habitacion,
+        fechaEmision: r.ingreso,
+        fechaVencimiento: r.salida,
+        metodo: 'Por definir',
+        estado: 'Pendiente',
+        conceptos: [
+          {nombre: `Hospedaje (${noches} noches)`, monto: hospedaje},
+          ...adicionales
+            .filter(s => s.reserva === codigo)
+            .map(s => ({
+              nombre: `${s.nombre} (${s.cantidad})`,
+              monto: s.precio * s.cantidad
+            }))
+        ]
+      };
+    });
+
+  return [
+    ...generados,
+    ...guardados.filter(p => !generados.some(g => g.id === p.id))
+  ];
+}
+
+export function registrarPago(id, metodo, referencia, notas) {
+  const fechaPago = new Date().toLocaleDateString('es-CO');
+
+  const actualizados = obtenerPagos().map(p =>
+    p.id === id && p.estado === 'Pendiente'
+      ? {...p, estado:'Pagado', metodo, referencia, notas, fechaPago}
+      : p
+  );
+
+  localStorage.setItem('petstay-pagos-v1', JSON.stringify(actualizados));
+}
+
+export function asignarServicio(reserva, servicio, cantidad) {
+  const pago = obtenerPagos().find(p => p.reserva === reserva);
+
+  if (pago?.estado === 'Pagado') {
+    throw new Error('Esta reserva ya fue pagada.');
+  }
+
+  const registro = obtenerReservas().find(r =>
+    (r.codigo ?? r.id) === reserva && r.estado !== 'Cancelada'
+  );
+
+  if (!registro || !Number.isInteger(cantidad) || cantidad < 1) {
+    throw new Error('Selecciona una reserva y una cantidad valida.');
+  }
+
+  const precio = Number(servicio.precio.split('/')[0].replace(/\D/g, ''));
+
+  const actuales = leerLocal('petstay-servicios-v1');
+  const existente = actuales.find(s =>
+    s.reserva === reserva && s.servicioId === servicio.id
+  );
+
+  const nuevos = existente
+    ? actuales.map(s => s === existente
+        ? {...s, cantidad: s.cantidad + cantidad}
+        : s)
+    : [...actuales, {
+        id: crypto.randomUUID(),
+        reserva,
+        servicioId: servicio.id,
+        nombre: servicio.nombre,
+        precio,
+        cantidad
+      }];
+
+  localStorage.setItem('petstay-servicios-v1', JSON.stringify(nuevos));
+}
