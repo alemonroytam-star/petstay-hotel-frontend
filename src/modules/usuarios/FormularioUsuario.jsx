@@ -1,6 +1,6 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+﻿import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { usuarios, ROLES } from './datos';
+import { obtenerUsuarios, guardarUsuarios, ROLES } from './datos';
 
 // Etiqueta + campo. Evita repetir el mismo bloque en cada campo.
 function Campo({ id, etiqueta, children }) {
@@ -21,13 +21,51 @@ export default function FormularioUsuario() {
   const { id } = useParams();
   const navigate = useNavigate();
 
+  const usuarios = obtenerUsuarios();
   const editando = Boolean(id);
   const u = usuarios.find((usuario) => usuario.id === id) ?? {}; // {} = formulario vacío
 
-  // No se guarda nada (no hay base de datos): solo se vuelve a la lista.
+  // Guarda los registros en el almacenamiento local.
   const guardar = (evento) => {
     evento.preventDefault();
-    navigate('/usuarios');
+
+    const campo = nombre =>
+      evento.currentTarget.querySelector('#us-' + nombre).value.trim();
+
+    const registro = {
+      ...u,
+      id: id ?? crypto.randomUUID(),
+      nombre: campo('nombre'),
+      email: campo('email'),
+      telefono: campo('telefono'),
+      direccion: campo('direccion'),
+      rol: campo('rol'),
+      estado: campo('estado')
+    };
+
+    if (!registro.nombre || !registro.email) {
+      alert('Completa los campos obligatorios.');
+      return;
+    }
+
+    if (usuarios.some(usuario =>
+      usuario.id !== registro.id &&
+      usuario.email.toLowerCase() === registro.email.toLowerCase()
+    )) {
+      alert('Este correo ya esta registrado.');
+      return;
+    }
+
+    const actualizados = editando
+      ? usuarios.map(usuario => usuario.id === id ? registro : usuario)
+      : [...usuarios, registro];
+
+    try {
+      guardarUsuarios(actualizados);
+      navigate('/usuarios');
+    } catch {
+      alert('No fue posible guardar el usuario.');
+    }
   };
 
   return (
@@ -99,3 +137,4 @@ export default function FormularioUsuario() {
     </section>
   );
 }
+

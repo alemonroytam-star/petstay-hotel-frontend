@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
-import { usuarios, COLORES_ROL } from './datos';
+import { obtenerUsuarios, COLORES_ROL } from './datos';
 
 // Pantalla 1: lista de usuarios en una tabla.
 export default function ListaUsuarios() {
+  const usuarios = obtenerUsuarios();
   return (
     <section className="us-page">
       <header className="us-cabecera">
@@ -65,3 +66,4 @@ export default function ListaUsuarios() {
     </section>
   );
 }
+

@@ -72,3 +72,16 @@ export const mascotas = [
     ]
   }
 ];
+
+export function obtenerMascotas() {
+  try {
+    const datos = JSON.parse(localStorage.getItem('petstay-mascotas-v1'));
+    return Array.isArray(datos) ? datos : mascotas;
+  } catch {
+    return mascotas;
+  }
+}
+
+export function guardarMascotas(datos) {
+  localStorage.setItem('petstay-mascotas-v1', JSON.stringify(datos));
+}

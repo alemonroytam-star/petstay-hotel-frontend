@@ -1,9 +1,10 @@
-import { Link, useParams } from 'react-router-dom';
+﻿import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Plus, Dog, Cat, TriangleAlert, Activity } from 'lucide-react';
-import { mascotas } from './datos';
+import { obtenerMascotas } from './datos';
 
 // Pantalla 2: perfil completo de una mascota.
 export default function PerfilMascota() {
+  const mascotas = obtenerMascotas();
   const { id } = useParams(); // el id viene de la dirección: /mascotas/m1
   const m = mascotas.find((mascota) => mascota.id === id);
 
@@ -142,3 +143,4 @@ export default function PerfilMascota() {
     </section>
   );
 }
+

@@ -1,5 +1,29 @@
 ﻿// Importamos useState para controlar los cambios en la interfaz.
 import { useState } from 'react';
+import { obtenerUsuarios } from '../modules/usuarios/datos';
+import { obtenerMascotas } from '../modules/mascotas/datos';
+
+function leerDatos(clave, iniciales) {
+  try {
+    const datos = JSON.parse(localStorage.getItem(clave));
+    return Array.isArray(datos) ? datos : iniciales;
+  } catch {
+    return iniciales;
+  }
+}
+
+const habitacionesBase = [
+  {codigo:'CAN-001',nombre:'Suite canina VIP',mascota:'Perro',precio:80000,estado:'Disponible'},
+  {codigo:'CAN-002',nombre:'Habitación canina estándar',mascota:'Perro',precio:40000,estado:'Disponible'},
+  {codigo:'FEL-001',nombre:'Suite felina Premium',mascota:'Gato',precio:60000,estado:'Ocupada'},
+  {codigo:'FEL-002',nombre:'Habitación felina estándar',mascota:'Gato',precio:35000,estado:'Mantenimiento'},
+  {codigo:'CAN-003',nombre:'Suite canina Premium',mascota:'Perro',precio:65000,estado:'Disponible'},
+  {codigo:'FEL-003',nombre:'Suite felina VIP',mascota:'Gato',precio:75000,estado:'Disponible'}
+];
+
+function fechaISO(fecha) {
+  return fecha.includes('/') ? fecha.split('/').reverse().join('-') : fecha;
+}
 //Importamos el archivo de estilos CSS del modulom de reservas.
 import"./Reservas.css";
 
@@ -7,7 +31,7 @@ import"./Reservas.css";
 export default function Reservas () {
   // Estado que almacena todas las reservas registradas.
   //useState permite agregar y actualizar reservas.
-  const [reservas, setReservas] = useState([
+  const [reservas, setReservas] = useState(() => leerDatos('petstay-reservas-v1', [
     {
       id:"RES-001",
       propietario:"Duban Josa",
@@ -26,7 +50,7 @@ export default function Reservas () {
       salida: "02/12/2026",
       estado: "Pendiente"
     }
-  ]);
+  ]));
   //Estado que almacena el texto escrito en el buscador.
   const[busqueda, setBusqueda]= useState("");
   //Estado que almacena el filtro seleccinado.
@@ -44,6 +68,34 @@ export default function Reservas () {
   });
 
   //Filtramos las reservas según la búsqueda y el estado.
+    const usuarios = obtenerUsuarios().filter(u => u.rol === 'Cliente' && u.estado === 'Activo');
+  const mascotas = obtenerMascotas();
+  const habitaciones = leerDatos('petstay-habitaciones-v1', habitacionesBase);
+
+  const propietario = usuarios.find(u => u.id === nuevaReserva.propietarioId);
+  const mascotasDisponibles = mascotas.filter(m =>
+    propietario && (
+      m.propietario?.id === propietario.id ||
+      (!m.propietario?.id && m.propietario?.nombre === propietario.nombre)
+    )
+  );
+
+  const mascotaSeleccionada = mascotasDisponibles.find(m => m.id === nuevaReserva.mascotaId);
+
+  const habitacionesDisponibles = habitaciones.filter(h =>
+    mascotaSeleccionada &&
+    h.mascota === mascotaSeleccionada.especie &&
+    h.estado === 'Disponible'
+  );
+
+  const habitacionSeleccionada = habitacionesDisponibles.find(h => h.codigo === nuevaReserva.habitacionCodigo);
+
+  const noches = nuevaReserva.ingreso && nuevaReserva.salida
+    ? Math.max(0, (Date.parse(nuevaReserva.salida) - Date.parse(nuevaReserva.ingreso)) / 86400000)
+    : 0;
+
+  const total = noches * (habitacionSeleccionada?.precio ?? 0);
+
   const reservasFiltradas = reservas.filter((reserva) => {
 
     // Convertimos la búsqueda a minúsculas.
@@ -89,6 +141,24 @@ export default function Reservas () {
     }
 
     // Generamos el siguiente número de reserva.
+        if (!propietario || !mascotaSeleccionada || !habitacionSeleccionada) {
+      alert('Selecciona un propietario, una mascota y una habitación disponible.');
+      return;
+    }
+
+    const ocupada = reservas.some(r =>
+      r.estado !== 'Cancelada' &&
+      (r.habitacionCodigo === habitacionSeleccionada.codigo ||
+       r.habitacion.toLowerCase() === habitacionSeleccionada.nombre.toLowerCase()) &&
+      fechaISO(r.ingreso) < nuevaReserva.salida &&
+      fechaISO(r.salida) > nuevaReserva.ingreso
+    );
+
+    if (ocupada) {
+      alert('La habitación ya tiene una reserva para esas fechas.');
+      return;
+    }
+
     const numero = Math.max(
       0,
       ...reservas.map(r => Number(r.id.split("-")[1]))
@@ -101,12 +171,22 @@ export default function Reservas () {
     const registro = {
       ...nuevaReserva,
       id: codigo,
+      noches,
+      precioNoche: Number(habitacionSeleccionada.precio),
+      total,
       ingreso: nuevaReserva.ingreso.split("-").reverse().join("/"),
       salida: nuevaReserva.salida.split("-").reverse().join("/")
     };
 
     // Agregamos la reserva sin eliminar las anteriores.
-    setReservas(anteriores => [...anteriores, registro]);
+    try {
+      const actualizadas = [...reservas, registro];
+      localStorage.setItem('petstay-reservas-v1', JSON.stringify(actualizadas));
+      setReservas(actualizadas);
+    } catch {
+      alert('No fue posible guardar la reserva.');
+      return;
+    }
 
     // Limpiamos los filtros.
     setBusqueda("");
@@ -157,48 +237,59 @@ export default function Reservas () {
        <form onSubmit={guardarReserva}>
          <div className="campos-reserva">
            <div className="campo-reserva">
-             <label>Nombre del propietario</label>
-             <input
-                type="text"
-                placeholder="Nombre completo"
-                value={nuevaReserva.propietario}
-                onChange={(e) => setNuevaReserva({
-                 ...nuevaReserva,
-                 propietario: e.target.value
-                })}
-              />
-            </div>
+  <label>Propietario registrado</label>
+  <select required value={nuevaReserva.propietarioId ?? ''}
+    onChange={e => {
+      const u = usuarios.find(item => item.id === e.target.value);
+      setNuevaReserva({...nuevaReserva,
+        propietarioId: e.target.value,
+        propietario: u?.nombre ?? '',
+        mascotaId: '', mascota: '',
+        habitacionCodigo: '', habitacion: ''
+      });
+    }}>
+    <option value="">Seleccionar propietario</option>
+    {usuarios.map(u => <option key={u.id} value={u.id}>{u.nombre}</option>)}
+  </select>
+</div>
 
-            <div className="campo-reserva">
-             <label>Nombre de la mascota</label>
-             <input
-               type="text"
-               placeholder="Nombre de la mascota"
-               value={nuevaReserva.mascota}
-               onChange={(e) => setNuevaReserva({
-                 ...nuevaReserva,
-                 mascota: e.target.value
-                })}
-              />
-            </div>
+<div className="campo-reserva">
+  <label>Mascota registrada</label>
+  <select required value={nuevaReserva.mascotaId ?? ''}
+    onChange={e => {
+      const m = mascotasDisponibles.find(item => item.id === e.target.value);
+      setNuevaReserva({...nuevaReserva,
+        mascotaId: e.target.value,
+        mascota: m?.nombre ?? '',
+        habitacionCodigo: '', habitacion: ''
+      });
+    }}>
+    <option value="">Seleccionar mascota</option>
+    {mascotasDisponibles.map(m =>
+      <option key={m.id} value={m.id}>{m.nombre} - {m.especie}</option>
+    )}
+  </select>
+</div>
 
-            <div className="campo-reserva">
-             <label>Habitación</label>
-             <select
-               value={nuevaReserva.habitacion}
-               onChange={(e) => setNuevaReserva({
-                 ...nuevaReserva,
-                  habitacion: e.target.value
-                })}
-              >
-                <option value="">Seleccionar habitación</option>
-                <option value="Suite canina VIP">Suite canina VIP</option>
-                <option value="Suite felina Premium">Suite felina Premium</option>
-                <option value="Habitación canina estándar">Habitación canina estándar</option>
-              </select>
-            </div>
-
-            <div className="campo-reserva">
+<div className="campo-reserva">
+  <label>Habitación disponible</label>
+  <select required value={nuevaReserva.habitacionCodigo ?? ''}
+    onChange={e => {
+      const h = habitacionesDisponibles.find(item => item.codigo === e.target.value);
+      setNuevaReserva({...nuevaReserva,
+        habitacionCodigo: e.target.value,
+        habitacion: h?.nombre ?? ''
+      });
+    }}>
+    <option value="">Seleccionar habitación</option>
+    {habitacionesDisponibles.map(h =>
+      <option key={h.codigo} value={h.codigo}>
+        {h.codigo} - {h.nombre} - ${Number(h.precio).toLocaleString('es-CO')}
+      </option>
+    )}
+  </select>
+</div>
+<div className="campo-reserva">
              <label>Fecha de ingreso</label>
              <input
                type="date"
@@ -238,7 +329,13 @@ export default function Reservas () {
 
           </div>
 
-          <div className="acciones-formulario">
+          <div style={{padding:16,background:'#e4f2e9',borderRadius:12,margin:'16px 0'}}>
+  <strong>Resumen de la estadía</strong>
+  <p>Noches: {noches}</p>
+  <p>Valor por noche: ${Number(habitacionSeleccionada?.precio ?? 0).toLocaleString('es-CO')} COP</p>
+  <h3>Total: ${total.toLocaleString('es-CO')} COP</h3>
+</div>
+<div className="acciones-formulario">
             <button type="submit" className="btn-guardar">
               Guardar reserva
             </button>
@@ -351,3 +448,4 @@ export default function Reservas () {
     </section>
   );
 }
+

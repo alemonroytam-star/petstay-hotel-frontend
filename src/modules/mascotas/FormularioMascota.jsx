@@ -1,6 +1,7 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+﻿import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, CloudUpload } from 'lucide-react';
-import { mascotas, propietarios } from './datos';
+import { obtenerMascotas, guardarMascotas } from './datos';
+import { obtenerUsuarios } from '../usuarios/datos';
 
 // Etiqueta + campo. Evita repetir el mismo bloque en cada campo.
 function Campo({ id, etiqueta, children }) {
@@ -21,14 +22,70 @@ export default function FormularioMascota() {
   const { id } = useParams();
   const navigate = useNavigate();
 
+  const mascotas = obtenerMascotas();
+  const usuarios = obtenerUsuarios();
+  const propietarios = [...new Set([
+    ...usuarios.filter(u => u.rol === 'Cliente' && u.estado === 'Activo').map(u => u.nombre),
+    ...mascotas.map(m => m.propietario?.nombre).filter(Boolean)
+  ])];
   const editando = Boolean(id);
   const m = mascotas.find((mascota) => mascota.id === id) ?? {}; // {} = formulario vacío
   const volver = editando ? `/mascotas/${id}` : '/mascotas';
 
-  // No se guarda nada (no hay base de datos): solo se vuelve a la pantalla anterior.
+  // Guarda las mascotas en el almacenamiento local.
   const guardar = (evento) => {
     evento.preventDefault();
-    navigate(volver);
+
+    const campo = nombre =>
+      evento.currentTarget.querySelector('#mc-' + nombre).value.trim();
+
+    const nombrePropietario = campo('propietario');
+    const usuario = usuarios.find(u => u.nombre === nombrePropietario);
+
+    const registro = {
+      ...m,
+      id: id ?? crypto.randomUUID(),
+      nombre: campo('nombre'),
+      especie: campo('especie'),
+      raza: campo('raza'),
+      edad: campo('edad'),
+      peso: campo('peso'),
+      sexo: campo('sexo'),
+      propietario: {
+        ...m.propietario,
+        id: usuario?.id ?? m.propietario?.id ?? null,
+        nombre: nombrePropietario,
+        telefono: campo('telefono') || usuario?.telefono || '',
+        email: usuario?.email ?? '',
+        direccion: usuario?.direccion ?? '',
+        emergencia: m.propietario?.emergencia ?? ''
+      },
+      alergias: campo('alergias'),
+      medicacion: campo('medicacion'),
+      vacunas: evento.currentTarget.querySelector('#mc-vacunas').checked,
+      ultimaVisita: campo('visita'),
+      notas: campo('notas'),
+      estado: m.estado ?? 'Registrada',
+      color: m.color ?? 'verde',
+      historial: m.historial ?? [],
+      servicios: m.servicios ?? []
+    };
+
+    if (!registro.nombre || !registro.raza || !nombrePropietario) {
+      alert('Completa los campos obligatorios.');
+      return;
+    }
+
+    const actualizadas = editando
+      ? mascotas.map(item => item.id === id ? registro : item)
+      : [...mascotas, registro];
+
+    try {
+      guardarMascotas(actualizadas);
+      navigate(volver);
+    } catch {
+      alert('No fue posible guardar la mascota.');
+    }
   };
 
   return (
@@ -158,3 +215,4 @@ export default function FormularioMascota() {
     </section>
   );
 }
+

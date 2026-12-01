@@ -57,3 +57,16 @@ export const usuarios = [
     estado: 'Inactivo'
   }
 ];
+
+export function obtenerUsuarios() {
+  try {
+    const datos = JSON.parse(localStorage.getItem('petstay-usuarios-v1'));
+    return Array.isArray(datos) ? datos : usuarios;
+  } catch {
+    return usuarios;
+  }
+}
+
+export function guardarUsuarios(datos) {
+  localStorage.setItem('petstay-usuarios-v1', JSON.stringify(datos));
+}

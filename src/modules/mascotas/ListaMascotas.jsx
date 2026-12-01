@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { Plus, Dog, Cat } from 'lucide-react';
-import { mascotas } from './datos';
+import { obtenerMascotas } from './datos';
 
 // Pantalla 1: lista de mascotas en tarjetas.
 export default function ListaMascotas() {
+  const mascotas = obtenerMascotas();
   return (
     <section className="mc-page">
       <header className="mc-cabecera">
@@ -52,3 +53,4 @@ export default function ListaMascotas() {
     </section>
   );
 }
+
