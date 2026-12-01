@@ -2,32 +2,55 @@
 
 ## Proyecto formativo SENA
 
-Tecnología en Análisis y Desarrollo de Software.
+Tecnologia en Analisis y Desarrollo de Software.
 
 Evidencia GA7-220501096-AA4-EV03.
-Codificación del front-end del proyecto formativo.
+Codificacion del front-end del proyecto formativo.
 
-## Descripción
+## Descripcion
 
-PetStay Hotel & Resort es una aplicación web para
-la gestión de un hotel para mascotas, con una
-experiencia interactiva de exploración en 3D.
+PetStay Hotel & Resort es una aplicacion web orientada
+a la gestion de un hotel para mascotas, que combina
+funcionalidades administrativas con una experiencia
+visual e interactiva mediante escenarios tridimensionales.
 
-## Funcionalidades desarrolladas
+## Modulos desarrollados
 
-- Página de inicio interactiva.
-- Resort 3D con ocho instalaciones explorables.
-- Gestión de usuarios.
-- Gestión de mascotas.
-- Gestión de habitaciones.
-- Álbum de recuerdos con filtros y favoritos.
-- Juego de atrapar pelotas.
-- Juego de memoria.
-- Mascota virtual interactiva.
+- Inicio: presentacion del hotel y navegacion interactiva.
+- Usuarios: listado, registro y edicion.
+- Mascotas: registro, perfiles, edicion y fotografias.
+- Habitaciones: registro, edicion, disponibilidad y tarifas.
+- Reservas: gestion de estadias y calculo de costos.
+- Servicios: consulta y asignacion a reservas.
+- Pagos: consulta de cuentas y registro de pagos simulados.
 
-## Tecnologías
+## Experiencia interactiva 3D
 
-- React y JavaScript.
+El resort permite explorar ocho instalaciones:
+
+- Recepcion.
+- Zona canina.
+- Zona felina.
+- Spa y peluqueria.
+- Enfermeria.
+- Alimentacion.
+- Zona recreativa.
+- Piscina.
+
+## Funcionalidades adicionales
+
+- Album de recuerdos con filtros y favoritos.
+- Aventura Canina con controles de movimiento.
+- Memoria de Patitas.
+- Peludito Virtual con personalizacion, cuidados,
+  monedas, niveles, accesorios y tienda virtual.
+- Almacenamiento local de datos y progreso.
+- Navegacion adaptable a diferentes pantallas.
+
+## Tecnologias utilizadas
+
+- React.
+- JavaScript.
 - HTML5 y CSS3.
 - Vite.
 - Three.js.
@@ -37,58 +60,84 @@ experiencia interactiva de exploración en 3D.
 - Lucide React.
 - Git y GitHub.
 
-## Instalación
+## Instalacion y ejecucion
 
-Se requiere Node.js compatible con Vite 8,
-NPM y un navegador compatible con WebGL.
+Requisitos:
+
+- Node.js compatible con Vite 8.
+- NPM.
+- Navegador compatible con WebGL.
 
 Instalar las dependencias:
 
-    npm.cmd ci
+    npm ci
 
 Ejecutar el proyecto:
 
+    npm run dev
+
+En Windows PowerShell tambien se puede utilizar:
+
+    npm.cmd ci
     npm.cmd run dev
 
-Abrir la dirección indicada en la terminal.
+Abrir la direccion indicada en la terminal.
 
-Compilar el proyecto:
+## Verificacion del codigo
 
-    npm.cmd run build
+    npm run lint
+    npm run build
 
-## Organización del código
+## Organizacion del proyecto
 
 - src/components: componentes interactivos.
-- src/pages: páginas de la aplicación.
-- src/modules: módulos administrativos.
+- src/pages: paginas principales.
+- src/modules: modulos administrativos.
 - src/three: escenarios tridimensionales.
 - src/styles: estilos visuales.
-- src/layouts: estructura de navegación.
-- public: recursos gráficos.
+- src/layouts: estructura de navegacion.
+- public: recursos graficos.
 
-## Alcance
+## Alcance y limitaciones
 
-El proyecto corresponde al desarrollo del frontend.
-Utiliza datos de demostración y almacenamiento local
-en determinadas funcionalidades.
+Esta version corresponde al desarrollo del front-end
+del proyecto formativo.
 
-Las fotografías y los mensajes del álbum son
-ilustrativos y no corresponden a clientes reales.
+La aplicacion utiliza datos de demostracion y
+almacenamiento local del navegador. No requiere
+una conexion activa con el backend para su ejecucion.
+
+Los pagos son simulados y no representan transacciones
+bancarias reales.
+
+Las fotografias y testimonios del album son ilustrativos.
+Las fotografias cargadas por el usuario se almacenan
+localmente en su navegador.
+
+Los escenarios 3D pueden requerir mayores recursos
+graficos dependiendo del equipo utilizado.
 
 ## Control de versiones
 
-El equipo trabaja mediante ramas individuales
-en GitHub.
+El desarrollo se realizo mediante Git y GitHub,
+utilizando ramas individuales e integracion de cambios.
 
 Repositorio:
 https://github.com/alemonroytam-star/petstay-hotel-frontend
 
-## Equipo de desarrollo
+## Equipo del proyecto
 
 - Alejandra Monroy.
 - Santiago.
-- Dubán.
+- Duban.
 - Duvan.
+
+## Aportes al desarrollo
+
+- Alejandra: interfaz general, resort 3D, habitaciones,
+  album, minijuegos e integracion de funcionalidades.
+- Santiago: modulos de usuarios, mascotas, servicios y pagos.
+- Duban: modulo de reservas.
 
 Servicio Nacional de Aprendizaje - SENA.
 2026.
